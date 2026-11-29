@@ -123,7 +123,9 @@ initial_key_repeat = 15
 [bootstrap.settings.macos.defaults]
 "com.apple.dock" = { "expose-group-apps" = true }
 "NSGlobalDomain" = { NSAutomaticWindowAnimationsEnabled = false }
-"com.apple.WindowManager" = { EnableTilingByEdgeDrag = false, EnableTopTilingByEdgeDrag = false, EnableTilingOptionAccelerator = false }
+"com.apple.WindowManager" = { EnableTilingByEdgeDrag = false, EnableTopTilingByEdgeDrag = false, EnableTilingOptionAccelerator = false, StandardHideWidgets = true, StageManagerHideWidgets = true }
+"com.apple.finder" = { CreateDesktop = false }  # clean desktop: no icons; files stay in ~/Desktop
+"com.apple.screencapture" = { location = "~/Pictures/Screenshots" }
 
 [bootstrap.settings.macos.login_items]
 apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Spaceward.app"]

@@ -41,7 +41,7 @@ skhd.zig and the `wm` script were used for hotkeys until Spaceward replaced them
 
 # Preferences and login items
 
-`mise/config.toml` declares `[bootstrap.settings.macos]`: Dock autohide with no delay and a 0.15 s animation, `mru-spaces` off, `expose-group-apps` on, `KeyRepeat` 2 and `InitialKeyRepeat` 15, window animations off, and macOS edge tiling off. Apply with `mise bootstrap macos defaults apply`, then `killall Dock`. Login items add Stats, Thaw and Spaceward (additive; other items stay).
+`mise/config.toml` declares `[bootstrap.settings.macos]`: Dock autohide with no delay and a 0.15 s animation, `mru-spaces` off, `expose-group-apps` on, `KeyRepeat` 2 and `InitialKeyRepeat` 15, window animations off, macOS edge tiling off, and a clean desktop: no desktop icons (`CreateDesktop` false; files stay in `~/Desktop`, open it in Finder), no desktop widgets, and screenshots saved to `~/Pictures/Screenshots`. Apply with `mise bootstrap macos defaults apply`, then `killall Dock`. Login items add Stats, Thaw and Spaceward (additive; other items stay).
 
 Magnet was dropped: Spaceward places windows from the hotkeys, and two window managers fight over the same window. It was quit and removed from login items; the app is still installed.
 
