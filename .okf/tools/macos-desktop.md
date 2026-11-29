@@ -21,6 +21,7 @@ sources:
 |------|-----|-------------|--------|
 | Karabiner-Elements | Caps Lock held = Hyper (cmd+alt+ctrl+shift); tapped = Caps Lock, which still switches between Vietnamese Telex and ABC | `brew-cask:karabiner-elements` (pkg cask: needs sudo from a terminal) | `home/karabiner/karabiner.json`, linked as the whole `~/.config/karabiner` directory because Karabiner replaces a linked file when it saves |
 | Spaceward | Hyper hotkeys, window grid, Space names, free RAM | `github:brixtonpham/spaceward` | `home/.config/spaceward/config.json`; see [Space names](spaces.md) |
+| Vorssaint | System monitor (temperatures, CPU, GPU, memory, network, power) and AI-agent sessions in its Dynamic Island; Spaceward does not duplicate these | `brew-cask:vorssaint/tap/vorssaint` | in the app (`com.vorssaint.utils`) |
 | Thaw | Menu bar manager for the notch; Ice is broken on macOS 26 | `brew-cask:thaw` | in the app |
 | Stats | Memory pressure and swap in the menu bar | `brew-cask:stats` | in the app |
 

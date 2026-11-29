@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-11-29
+* **Update**: Vorssaint declared (cask, login item); it owns system stats, temperatures and AI-agent sessions, with its Dynamic Island AI agents turned on. See [macOS desktop setup](/tools/macos-desktop.md). Runs: nothing new (Vorssaint already ran).
 * **Update**: clean desktop: desktop icons and widgets hidden, screenshots go to `~/Pictures/Screenshots`. See [macOS desktop setup](/tools/macos-desktop.md). Runs: nothing new.
 * **Update**: Homerow removed (cask, login item); it was never used. See [macOS desktop setup](/tools/macos-desktop.md). Runs: Homerow no longer runs.
 * **Update**: Ghostty removed (cask, config, Hyper+T hotkey); Herdr is the terminal. See [macOS desktop setup](/tools/macos-desktop.md). Runs: Ghostty no longer runs.

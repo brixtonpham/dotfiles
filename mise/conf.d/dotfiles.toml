@@ -75,6 +75,7 @@ adopt = true
 "brew-cask:spotify" = { os = "macos" }
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:thaw" = { os = "macos" }                # menu bar manager; Ice is broken on macOS 26
+"brew-cask:vorssaint/tap/vorssaint" = { os = "macos" }  # system monitor, temperatures, AI-agent sessions (Dynamic Island)
 "brew-cask:stats" = { os = "macos" }               # memory pressure and swap in the menu bar
 "brew-cask:karabiner-elements" = { os = "macos" }  # pkg cask: needs sudo from a terminal
 "apt:tmux" = "latest"

@@ -128,7 +128,7 @@ initial_key_repeat = 15
 "com.apple.screencapture" = { location = "/Users/namu10x/Pictures/Screenshots" }
 
 [bootstrap.settings.macos.login_items]
-apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Spaceward.app"]
+apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Vorssaint.app", "/Applications/Spaceward.app"]
 
 [bootstrap.repos]
 "~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }
