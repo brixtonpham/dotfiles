@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-11-29
+* **Update**: Ghostty removed (cask, config, Hyper+T hotkey); Herdr is the terminal. See [macOS desktop setup](/tools/macos-desktop.md). Runs: Ghostty no longer runs.
+
 ## 2026-11-28
 * **Update**: Spaceward (`github:brixtonpham/spaceward` v0.1.0, our own open-source app) replaces yabai, skhd.zig, SketchyBar and the space-name and wm scripts. [Space names](/tools/spaces.md) rewritten; [macOS desktop setup](/tools/macos-desktop.md) updated. `dot-check.py` already counts directory links. Runs: one app (Spaceward) instead of three background processes (yabai, skhd, sketchybar).
 * **Creation**: [macOS desktop setup](/tools/macos-desktop.md). Karabiner Hyper key (Caps Lock held; a tap still switches input source), skhd.zig hotkeys through `~/.local/bin/wm` (yabai grid, Space naming dialog, app launch), Thaw, Stats, Ghostty and Homerow casks, `[bootstrap.settings.macos]` preferences and login items. Magnet dropped. Runs: Thaw, Stats, Homerow, skhd and Karabiner's daemons; Magnet no longer runs.

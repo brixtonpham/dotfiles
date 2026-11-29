@@ -1,8 +1,8 @@
 ---
 type: Reference
 title: "macOS desktop setup (hotkeys, Hyper key, menu bar, terminal, preferences)"
-description: "The macOS desktop tools beyond Spaceward: the Karabiner Hyper key, Thaw, Stats, Ghostty, Homerow, the declared macOS preferences and login items, and why Magnet was dropped."
-tags: [macos, spaceward, karabiner, ghostty, thaw, stats, homerow, defaults, launchd]
+description: "The macOS desktop tools beyond Spaceward: the Karabiner Hyper key, Thaw, Stats, Homerow, the declared macOS preferences and login items, and why Magnet was dropped."
+tags: [macos, spaceward, karabiner, thaw, stats, homerow, defaults, launchd]
 status: stable
 generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T10:10:00Z }
 stale_after: 2027-02-28
@@ -23,8 +23,9 @@ sources:
 | Spaceward | Hyper hotkeys, window grid, Space names, free RAM | `github:brixtonpham/spaceward` | `home/.config/spaceward/config.json`; see [Space names](spaces.md) |
 | Thaw | Menu bar manager for the notch; Ice is broken on macOS 26 | `brew-cask:thaw` | in the app |
 | Stats | Memory pressure and swap in the menu bar | `brew-cask:stats` | in the app |
-| Ghostty | Terminal for agent panes | `brew-cask:ghostty` | `home/.config/ghostty/config` |
 | Homerow | Keyboard hints to click anything (paid) | `brew-cask:homerow` | in the app |
+
+Ghostty was installed on 2026-11-28 and removed on 2026-11-29: Herdr is the terminal for agent work.
 
 skhd.zig and the `wm` script were used for hotkeys until Spaceward replaced them on 2026-11-28.
 
@@ -37,7 +38,7 @@ skhd.zig and the `wm` script were used for hotkeys until Spaceward replaced them
 | Hyper + C | center (4/6 of the screen) |
 | Hyper + U / I / J / K | quarters: top-left, top-right, bottom-left, bottom-right |
 | Hyper + N | name the current Space |
-| Hyper + T / B / H | Ghostty, Brave, Herdr |
+| Hyper + B / H | Brave, Herdr |
 
 # Preferences and login items
 
