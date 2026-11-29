@@ -126,7 +126,7 @@ initial_key_repeat = 15
 "com.apple.WindowManager" = { EnableTilingByEdgeDrag = false, EnableTopTilingByEdgeDrag = false, EnableTilingOptionAccelerator = false }
 
 [bootstrap.settings.macos.login_items]
-apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Homerow.app", "/Applications/Spaceward.app"]
+apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Spaceward.app"]
 
 [bootstrap.repos]
 "~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm" }

@@ -76,7 +76,6 @@ adopt = true
 "brew-cask:visual-studio-code" = { os = "macos" }
 "brew-cask:thaw" = { os = "macos" }                # menu bar manager; Ice is broken on macOS 26
 "brew-cask:stats" = { os = "macos" }               # memory pressure and swap in the menu bar
-"brew-cask:homerow" = { os = "macos" }             # paid; keyboard hints to click anything
 "brew-cask:karabiner-elements" = { os = "macos" }  # pkg cask: needs sudo from a terminal
 "apt:tmux" = "latest"
 "apt:vim" = "latest"
