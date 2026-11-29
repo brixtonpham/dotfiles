@@ -1,5 +1,6 @@
 {
   "ram": { "show": true, "warn": 30, "critical": 20 },
+  "dashboard": { "enabled": false },
   "bindings": [
     { "key": "hyper+left",   "action": "grid", "grid": "1:2:0:0:1:1" },
     { "key": "hyper+right",  "action": "grid", "grid": "1:2:1:0:1:1" },
