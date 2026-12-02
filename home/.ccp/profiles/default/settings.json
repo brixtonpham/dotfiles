@@ -98,7 +98,7 @@
       {
         "hooks": [
           {
-            "command": "$HOME/.local/share/mise/shims/okf hook session-start",
+            "command": "bash $HOME/.ccp/profiles/default/hooks/okf-docs/scripts/okf-docs.sh",
             "timeout": 5,
             "type": "command"
           }
@@ -167,15 +167,6 @@
         "hooks": [
           {
             "command": "bash $HOME/.ccp/profiles/default/hooks/okf-prompt/scripts/okf-prompt.sh",
-            "timeout": 5,
-            "type": "command"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "command": "$HOME/.local/share/mise/shims/okf hook prompt",
             "timeout": 5,
             "type": "command"
           }
