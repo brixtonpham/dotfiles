@@ -27,8 +27,8 @@ Pick the shape by size:
 | 3 | Your turns; open a duel when two members disagree on one point |
 | 4–6 | Your turns and the board only. No duels: too many messages to follow |
 
-Pick each member's role and the diversity setting (## Roles, `roles.md`), and its launch command from `roster.md`.
-agy members need the `command(harness-ops)` rule in agy's settings; check it before using agy roles (`roster.md`).
+Pick each member's role and the diversity setting (`roles.md`), and its launch command from `roster.md`
+(agy members: ## agy members there).
 
 1. Fill in `group-brief.md` (next to this file) and file it with `harness-ops note group-<topic>`, which
    prints its path. Create the board `~/.cache/agent-ops/group-<topic>-board.md` with one heading per member. Write every path
@@ -37,7 +37,7 @@ agy members need the `command(harness-ops)` rule in agy's settings; check it bef
    --label team-<topic>-<n> --prompt-file <brief>`, or send the brief to a running session with
    `Your turn: accept or decline`. A member you spawned that stops on a permission dialog sends you a
    `pane ... DIALOG` notice: answer it as in ## Task or subagent in `SKILL.md`, whatever round it is. A member you
-   found running is not yours to answer: tell Sam.
+   found running is not yours to answer: tell the user.
 3. **Round 0, append check:** each member appends `## Round 0 — <name> ready: <method>` and answers
    `DONE round 0`. A missing line means that member has no working append: give it its own file
    (`<board>.<name>.md`) and join it into the board yourself. omp's top-level bash refuses `>>`; its
@@ -52,7 +52,7 @@ agy members need the `command(harness-ops)` rule in agy's settings; check it bef
    Send each duel member `Your turn: duel round N, brief <path>`. A duel counts as that round for its
    members. End your turn: each duel member's `DONE round N` wakes you. Then read the outcome on the board.
 7. **Close:** write what survived and what stays disputed at the end of the board, and send every
-   member `GROUP DONE: <board path>. No reply needed.` Report the result to Sam. Close the members you
+   member `GROUP DONE: <board path>. No reply needed.` Report the result to the user. Close the members you
    spawned; sessions you found running stay open.
 
 Outside a duel, only you send `Your turn:`, and members answer only you, so the harnesses never trade

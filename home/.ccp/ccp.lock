@@ -1,5 +1,5 @@
 # Written by ccp: the version each source in ccp.toml is locked to.
-# Do not edit by hand; 'ccp source update' moves it.
+# Do not edit by hand; 'ccp source update' (or 'ccp project update' for a project) moves it.
 
 version = 1
 
@@ -9,6 +9,12 @@ commit = 'e8d1148a80d5a281d4247cffe320add3df017928'
 
 [sources.'anthropics/skills']
 commit = '1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064'
+
+[sources.'cathrynlavery/diagram-design']
+commit = '795eec47fd376e5dda0b9e056a49520060cd2f13'
+
+[sources.'cursor/plugins']
+commit = 'eb55343ae3a4756eb49fee9367d1e870992414b4'
 
 [sources.'elayadesign/ai-design-skills']
 commit = '456d9e0d3e2d84c748bb143c6ca3d90c45e16213'
@@ -20,7 +26,13 @@ commit = 'b655645608aeb68cf17a8632927e646b2e52a221'
 commit = '2b86d9c07b97d4bed7de23583e1bd1e58dd2baae'
 
 [sources.'samhvw8/claude-code-profile']
-commit = 'fea150f917eb82e54c57cf029fa3f68c3c0e5991'
+commit = '187231b5e41779ca9c66916db6bddd262d7d7425'
+
+[sources.'samhvw8/okf']
+commit = '32929f4f76b59973f96ac384d2a29746cacc2f4c'
+
+[sources.'samhvw8/skills-lab-public']
+commit = '3897b04c8c25bdfdc8b16d4c40986f7a94f023c4'
 
 [sources.'samhvw8/okf']
 commit = 'e053d1b2a8b8047c42608678d8fe0e9852262af9'

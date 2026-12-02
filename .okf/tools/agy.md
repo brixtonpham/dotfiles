@@ -29,7 +29,6 @@ agy (`antigravity-cli` in `mise/config.toml`) reads its global customizations fr
 | `~/.gemini/config/mcp_config.json` | This repository. Stdio and HTTP MCP servers without secrets |
 | `~/.gemini/config/AGENTS.md`, `GEMINI.md`, `agents/`, `rules/`, `skills/` | ccp: written by `ccp agy sync` from the active profile[^ccp-agy] (`CLAUDE.md` link, output style, converted agents and rules, skill links). Do not store them here |
 | `~/.gemini/config/plugins/local-secrets/` | Machine-local, never stored: an agy plugin whose `mcp_config.json` holds MCP servers with tokens (`artifact-server`, copied from `~/.claude.json`) |
-| `~/.gemini/config/plugins/okf` | This repository: a link to `~/.ccp/sources/samhvw8--okf/plugins/agy-okf`, whose `hooks.json` runs `okf hook session-start/prompt/stop --format agy`. The `okf` binary comes from `github:samhvw8/okf` in `mise/config.toml` |
 | `~/.gemini/config/hooks.json`, `hooks/` | Machine-local: written by herdr's agent-state installer |
 | `~/.gemini/config/config.json`, `projects/` | Machine-local: written by agy (remote-control hostname, project IDs) |
 
@@ -71,6 +70,12 @@ subagents only (`mainAgent: false`), so that list is empty by design.
 After `mise bootstrap` links these files and `ccp bootstrap` runs, run `ccp agy sync` once. From
 then on ccp keeps agy current. Re-create the `local-secrets` plugin by hand, or ask an agent to copy
 the `artifact-server` entry from `~/.claude.json`.
+
+On a new Mac, `.claude.json` is never copied (it holds the login), so it also lacks the user-scope
+MCP servers, including `artifact-server`, which `art-put` reads its token from. Copy each missing entry
+with `claude mcp add-json -s user <name> '<json>'`, once for `~/.claude.json` and once per profile with
+`CLAUDE_CONFIG_DIR=~/.ccp/profiles/<name>`. Then log in to the OAuth servers (`notion`, `nexus`,
+`sam-atlassian`) with `/mcp`, because their tokens live in each Mac's keychain.
 
 [^ccp-agy]: ccp agy integration docs.
 [^agy-docs]: Antigravity customization discovery docs.

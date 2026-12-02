@@ -26,6 +26,21 @@ path = 'sources/anthropics--skills'
 ref = 'main'
 installed = ['skills/frontend-design']
 
+[sources.'cathrynlavery/diagram-design']
+registry = 'github'
+provider = 'git'
+url = 'https://github.com/cathrynlavery/diagram-design.git'
+path = 'sources/cathrynlavery--diagram-design'
+ref = 'main'
+installed = ['skills/diagram-design', 'commands/export-diagram.md', 'commands/import-drawio.md', 'commands/import-excalidraw.md', 'commands/import-mermaid.md', 'commands/import-plantuml.md', 'commands/profile.md']
+
+[sources.'cursor/plugins']
+registry = 'manual'
+provider = 'git'
+url = 'https://github.com/cursor/plugins'
+path = 'sources/cursor--plugins'
+installed = ['skills/reframe']
+
 [sources.'elayadesign/ai-design-skills']
 registry = 'github'
 provider = 'git'
@@ -66,6 +81,14 @@ path = 'sources/samhvw8--okf'
 ref = 'main'
 installed = ['skills/okf']
 
+[sources.'samhvw8/skills-lab-public']
+registry = 'github'
+provider = 'git'
+url = 'https://github.com/samhvw8/skills-lab-public.git'
+path = 'sources/samhvw8--skills-lab-public'
+ref = 'main'
+installed = ['skills/be-delusional']
+
 [sources.'samhvw8/thinking-skills']
 registry = 'github'
 provider = 'git'
@@ -80,7 +103,7 @@ provider = 'git'
 url = 'https://github.com/scaccogatto/okf-skills.git'
 path = 'sources/scaccogatto--okf-skills'
 ref = 'main'
-installed = ['skills/validate', 'skills/visualize', 'skills/backfill']
+installed = ['skills/visualize', 'skills/backfill']
 
 [sources.'typesafe-ai/skills']
 registry = 'github'

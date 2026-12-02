@@ -13,10 +13,10 @@ separator = " | "
 [update]
 check = false
 
-# 1. Who: model + effort, output style, session name; session clock on the right.
+# 1. Who: model + effort, output style, agy mode/state, session name; session clock on the right.
 [[line]]
-left = ["model", "output_style", { metric = "session_name", options = { max_len = 40 } }]
-right = ["duration", "cc_version"]
+left = ["model", "output_style", "agy.mode", "agy.state", { metric = "session_name", options = { max_len = 40 } }]
+right = ["agy.subagents", "agy.tasks", "agy.sandbox", "duration", "cc_version"]
 
 # 2. Where: directory, repo, branch/status, worktree, PR, lines changed.
 [[line]]
@@ -42,10 +42,11 @@ right = ["cost", "cost.rate", "cost.today"]
 
 # 4. Rate limits. Each cell's top half = quota used, bottom half = time elapsed;
 #    the dark bottom cells on the right = time left until reset.
+#    {elapsed_bar:6} (local fork build): a 6-cell bar of the window time already passed.
 #    The arrow after the text: ⇡ ahead of the clock (bad), ⇣ behind (good).
 [[line]]
 left = [
-  { metric = "quota.5h", cells = 12, format = "5h {pct}%[ · resets in {left}][ at {reset}]" },
-  { metric = "quota.7d", cells = 12, format = "7d {pct}%[ · resets in {left}][ at {reset}]" },
+  { metric = "quota.5h", cells = 12, format = "5h {pct}%[ · {elapsed_bar:6} resets in {left}][ at {reset}]" },
+  { metric = "quota.7d", cells = 12, format = "7d {pct}%[ · {elapsed_bar:6} resets in {left}][ at {reset}]" },
   "quota.eta",
 ]

@@ -10,4 +10,5 @@
 * [Parallax CLI](parallax.md) - How omp and agy reach Parallax through the parallax binary instead of an MCP server, how mise installs it from dl.3cxo.work, and how to share it with a px_ key.
 * [Space names, window grid and hotkeys (Spaceward)](spaces.md) - Spaceward, our menu-bar app that names Spaces by UUID, places windows and binds Hyper hotkeys; install, config, permissions, and what it replaced.
 * [macOS desktop setup](macos-desktop.md) - The Karabiner Hyper key, Thaw, Stats, declared macOS preferences and login items, and why Magnet was dropped.
+* [okf CLI and its hooks](okf.md) - How this repo installs okf (github:samhvw8/okf) and wires it into Claude Code and agy, and which files own each piece.
 * [Herdr](herdr.md) - The herdr TUI, the Herdr desktop app and herdr-core: what each one is, how each is installed here, and how Claude Code and omp report status.

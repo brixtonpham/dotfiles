@@ -58,26 +58,11 @@
 adopt = true
 
 [bootstrap.packages]
-"brew:telnet" = { os = "macos" }
-"brew:wget" = { os = "macos" }
-"brew:sshuttle" = { os = "macos" }
 "brew:htop" = { os = "macos" }
-"brew:btop" = { os = "macos" }
 "brew:macmon" = { os = "macos" }
 "brew:ffmpeg" = { os = "macos" }
 "brew:tree" = { os = "macos" }
 "brew:sshpass" = { os = "macos" }
-"brew-cask:macfuse" = { os = "macos" }
-"brew-cask:calibre" = { os = "macos" }
-"brew-cask:iterm2" = { os = "macos" }
-"brew-cask:docker-desktop" = { os = "macos" }
-"brew-cask:font-jetbrains-mono" = { os = "macos" }
-"brew-cask:spotify" = { os = "macos" }
-"brew-cask:visual-studio-code" = { os = "macos" }
-"brew-cask:thaw" = { os = "macos" }                # menu bar manager; Ice is broken on macOS 26
-"brew-cask:vorssaint/tap/vorssaint" = { os = "macos" }  # system monitor, temperatures, AI-agent sessions (Dynamic Island)
-"brew-cask:stats" = { os = "macos" }               # memory pressure and swap in the menu bar
-"brew-cask:karabiner-elements" = { os = "macos" }  # pkg cask: needs sudo from a terminal
 "apt:tmux" = "latest"
 "apt:vim" = "latest"
 "apt:git" = "latest"
@@ -179,3 +164,9 @@ run = "bash $HOME/.dotfiles/mise/scripts/local-config.sh"
 description = "Check that every file in home/ is linked; list ccp hub items missing from the repository"
 tools = { python = "3.11" }
 run = "python3 $HOME/.dotfiles/mise/scripts/dot-check.py"
+
+# okf (github:samhvw8/okf): keep the search cache out of bundles, and point
+# okf init at the skill's templates (installed by ccp from samhvw8/okf).
+[env]
+OKF_CACHE_DIR = "{{env.HOME}}/.cache/okf"
+OKF_TEMPLATES = "{{env.HOME}}/.ccp/hub/skills/okf/templates"

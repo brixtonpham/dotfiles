@@ -26,19 +26,44 @@ about 89 ms.
 
 # Install (mise)
 
-`mise/config.toml` pins `"github:Haleclipse/CCometixLine" = "2.0.1"`. The
-`github:` backend downloads the release binary, so there is no Node launcher
-and no npm `postinstall`.
+The shared `mise/config.toml` does not install ccline. Each machine sets it in
+its git-ignored `~/.config/mise/config.local.toml`:
+
+- **Release:** `"github:Haleclipse/CCometixLine" = "2.0.1"`. The `github:`
+  backend downloads the release binary, so there is no Node launcher and no
+  npm `postinstall`. 2.0.1 does not support Antigravity CLI (agy): it reads
+  agy's version as a Claude Code version and prints "ccline needs Claude Code
+  2.1.153 or newer".
+- **Fork build (this Mac):** `"github:Haleclipse/CCometixLine" =
+  "path:~/workspace/oss/CCometixLine/dist"`. Branch `samhv/reset-bar` of the
+  clone at `~/workspace/oss/CCometixLine` adds the `{elapsed_bar}` /
+  `{elapsed_bar:N}` placeholder (upstream PR
+  [#146](https://github.com/Haleclipse/CCometixLine/pull/146), branch
+  `feat/quota-left-bar` on `samhvw8/CCometixLine`) and agy support. Its
+  `mise run install` builds `dist/ccline`.
+
+Why not in the shared config: inside `~/.dotfiles`, mise also loads
+`mise/config.toml` as a project config, which outranks
+`config.local.toml`. A shared pin there replaced the fork build with 2.0.1 in
+every session started in `~/.dotfiles`, and agy showed the version message.
+The release drops an optional `[...]` group that holds `{elapsed_bar}`, so
+the shared ccline config still renders there, without the bar and the
+"resets in" text.
+
+A machine without either line has no `ccline`, and the status line stays
+empty.
 
 `statusLine` in `home/.ccp/profiles/default/settings.json` runs:
 
 ```
-CCLINE_HOME=$HOME/.config/ccline $HOME/.local/share/mise/installs/github-haleclipse-c-cometix-line/global/ccline
+CCLINE_HOME=$HOME/.config/ccline $HOME/.local/share/mise/shims/ccline
 ```
 
-- It calls mise's `global` link, not the shim. The shim adds about 47 ms to
-  every refresh. `global` follows the pinned version, so a bump needs no
-  settings change.
+- It calls the mise shim, so mise picks the pinned version on every run.
+  The shim costs about 57 ms more per refresh (67 ms against 10 ms, measured
+  2026-11-19). It replaced mise's `global` link because mise removed that
+  link from every tool twice on 2026-11-19, and the status line went blank
+  in every profile each time.
 - `CCLINE_HOME` moves ccline off its default `~/.claude/ccline`, because
   [ccp owns `~/.claude`](/decisions/ccp-owns-claude-link.md).
 
