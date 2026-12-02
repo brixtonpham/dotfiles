@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-02
+* 14:55 **Update**: okf moves to the samhvw8/okf binary (`github:samhvw8/okf` in mise): ccp installs the `okf` skill from `samhvw8/okf`; hub hook `okf` (`okf hook session-start`, `prompt`, `stop`) replaces `okf-docs` and `okf-stop` in the default profile; the agy plugin is linked at `~/.gemini/config/plugins/okf` ([agy](/tools/agy.md)); `OKF_TEMPLATES` and `OKF_CACHE_DIR` set in mise `[env]`. omp still runs its `okf-docs.ts` and `okf-stop.ts` ports. Runs: one `okf hook prompt` per Claude prompt and agy invocation.
+
 ## 2026-11-29
 * **Update**: Vorssaint declared (cask, login item); it owns system stats, temperatures and AI-agent sessions, with its Dynamic Island AI agents turned on. See [macOS desktop setup](/tools/macos-desktop.md). Runs: nothing new (Vorssaint already ran).
 * **Update**: clean desktop: desktop icons and widgets hidden, screenshots go to `~/Pictures/Screenshots`. See [macOS desktop setup](/tools/macos-desktop.md). Runs: nothing new.
