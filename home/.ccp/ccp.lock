@@ -22,6 +22,9 @@ commit = '2b86d9c07b97d4bed7de23583e1bd1e58dd2baae'
 [sources.'samhvw8/claude-code-profile']
 commit = 'fea150f917eb82e54c57cf029fa3f68c3c0e5991'
 
+[sources.'samhvw8/okf']
+commit = 'e053d1b2a8b8047c42608678d8fe0e9852262af9'
+
 [sources.'samhvw8/thinking-skills']
 commit = '807e3026fab2b2240d5eb81ed7304c81bad92aac'
 

@@ -93,7 +93,7 @@
       {
         "hooks": [
           {
-            "command": "bash $HOME/.ccp/profiles/default/hooks/okf-docs/scripts/okf-docs.sh",
+            "command": "$HOME/.local/share/mise/shims/okf hook session-start",
             "timeout": 5,
             "type": "command"
           }
@@ -123,7 +123,7 @@
       {
         "hooks": [
           {
-            "command": "bash $HOME/.ccp/profiles/default/hooks/okf-stop/scripts/okf-stop.sh",
+            "command": "$HOME/.local/share/mise/shims/okf hook stop",
             "timeout": 10,
             "type": "command"
           }
@@ -171,6 +171,15 @@
         "hooks": [
           {
             "command": "bash $HOME/.ccp/profiles/default/hooks/auto-mode-rules/scripts/auto-mode-rules.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "$HOME/.local/share/mise/shims/okf hook prompt",
             "timeout": 5,
             "type": "command"
           }

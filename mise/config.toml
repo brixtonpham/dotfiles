@@ -88,6 +88,7 @@ herdr = "latest"
 dotnet = "10"
 "github:brixtonpham/spaceward" = { version = "latest", os = ["macos"], strip_components = 0, minimum_release_age = "0s" }  # Space names, window grid, Hyper hotkeys, free RAM; see .okf/tools/spaces.md
 "github:asmvik/yabai" = { version = "latest", os = ["macos"] }  # scripting addition only: Spaceward moves bsk windows with it; see .okf/tools/spaces.md
+"github:samhvw8/okf" = "latest"
 
 # Full install. Shared dotfiles and bootstrap entries are in conf.d/dotfiles.toml.
 [dotfiles]
@@ -163,3 +164,7 @@ process_type = "Interactive"
 environment = { PATH = "{{ env.HOME }}/.local/bin:{{ env.HOME }}/.local/share/mise/shims:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin", LANG = "en_US.UTF-8" }
 stdout_path = "~/Library/Logs/yabai.log"
 stderr_path = "~/Library/Logs/yabai.err.log"
+
+[env]
+OKF_TEMPLATES = "{{env.HOME}}/.ccp/hub/skills/okf/templates"  # okf init reads these; see github.com/samhvw8/okf
+OKF_CACHE_DIR = "{{env.HOME}}/.cache/okf"                      # keeps .okfcache/ out of bundles
