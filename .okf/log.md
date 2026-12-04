@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-04
+* 07:57 **Update**: Merged upstream samhvw8/dotfiles main; kept local skills (sound-effects, blendfleet, doodle-explainer) and rules (browser-hygiene, harness-models) in the default profile; removed a duplicate samhvw8/okf entry from ccp.lock
+
 ## 2026-12-03
 * 11:04 **Update**: okf cleanup: hub wrappers `okf-docs`, `okf-prompt` and `okf-stop` removed; `growtrics` now links `hooks/okf` like `default`; `stop-gate` runs `okf hook stop` directly (10 tests pass). The omp and opencode adapters left this repository: `okf install --harness opencode,omp,pi --yes --force` writes them, and `dot:update` and `dot:up` run it. Runs: one more step in those two tasks.
 * 07:54 **Update**: Profile default links hooks/okf from the ccp source samhvw8/okf (okf 0.3.1): okf hook session-start and okf hook prompt run directly; okf-docs and okf-prompt are unlinked from default and still in the hub; stop-gate and the omp, opencode and pi adapters are not changed — [okf tool](/tools/okf.md)
