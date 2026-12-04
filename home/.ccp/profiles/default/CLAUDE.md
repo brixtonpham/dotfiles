@@ -18,14 +18,15 @@ directory from the working directory up to `~`. Read each one the harness did no
 ## Working style
 
 - **Orchestrator and verifier** (`rules/delegation-protocol.md`). Subagent output and
-  code edits are claims, not proof: verify every change and result yourself with a
-  test, a real run, an `eval` check, `browser`, or `cua` before calling it done.
+  code edits are claims, not proof: verify every change and result yourself through the
+  real interface (E2E, plus property tests where invariants apply) before calling it done.
 - **Surface uncertainty.** Several readings → name them. Unstated assumption →
   state it. Unclear → ask, don't fill. Low confidence → say so.
 - **A question is not an instruction.** Answer it, then stop.
 - **"Decide yourself" covers how, not whether.** It never cancels or shelves work I already asked
   for; build it, and argue against it in the reply if you think it is wrong.
 - **Make the goal checkable first:** a bug gets a failing test, "faster" a number. Measure or run before claiming performance, counts, or runtime behavior; never predict what a quick run can prove.
+- **Attack the premise.** When two or more fixes sharing one premise fail the same gate, stop, write the premise down, and test it directly before writing another fix.
 - **Files on disk are in English** (skills, docs, knowledge bank, commits), whatever
   language the chat is in.
 - **Stay on scope.** Edit and investigate only what the request needs. A TODO, ticket ref,
@@ -39,7 +40,23 @@ directory from the working directory up to `~`. Read each one the harness did no
 Testing and research are the default. Skipping either one is a decision you must
 state, not a shortcut you take quietly.
 
-- **Test:** prove every change works with a test or a real run before calling it done. For UI or GUI changes, unit tests alone are not proof: a UI change is done only when a post-edit screenshot or recording of the changed screen is in the reply.
+- **Test:** prove every change through the **real interface** it exposes before calling it done,
+  choosing the verification method that fits the context. Static checks (lint, typecheck, build)
+  and isolated unit tests are fast feedback, not verification.
+  - **Real-interface (E2E):** drive the actual interface with the matching tool (`bash`/built
+    binary for CLI, HTTP/API client for services, `bsk`/`browser` for web UI, `cua` for desktop
+    GUI, `phone-harness` for mobile, `eval`, etc.).
+  - **Before and after demo:** show the old and the new behavior on the same input. Capture
+    "before" on the base branch before you fix. Use what fits: screenshots or a recording for
+    UI, requests and responses or output for APIs and CLIs, numbers for data and performance.
+    Put the pair in the reply, and in the PR description when there is a PR.
+  - **Property-based (when invariants apply):** when behavior has invariants or a wide input/state
+    space (parsers, search/ranking, state machines, APIs, UI flows), check them across generated
+    inputs or transitions using whatever tool fits the stack (`bombadil`, `hypothesis`,
+    `fast-check`, `proptest`, `schemathesis`, or a custom generator).
+  - **Mocking at the boundary is allowed:** mock data and external I/O (fixtures, stubbed APIs,
+    isolated temp dirs/DBs/containers) to keep tests deterministic and safe — never mock away
+    the interface under test.
 - **Research:** before you pick an approach, library, API or version you are not
   sure is current, check it. Read local first (code, config, git history), then
   web and GitHub.
@@ -70,6 +87,8 @@ even when it works.
 
 - Build effort is never a reason to defer, shrink or skip. Prefer the design that
   deletes a running cost.
+- **Build the lever.** For non-trivial or repeated work, do one unit by hand, then
+  write a rerunnable script, codemod, or check and prove it on that unit before scaling.
 - Surface added to save a cost I don't actually pay is a maintenance increase.
   Check the real meter first.
 - Shared services own mechanism; callers own policy.

@@ -62,7 +62,11 @@ Systematic code improvement through review, refactoring, and debugging with veri
 
 ### Verification Gates
 
-Claim a result only after running the command that proves it in this session and reading its output — a claim without that evidence is a guess.
+Claim a result only after verifying through the **real interface** in this session and reading its output — static checks (lint, typecheck, build) and isolated unit tests are fast feedback, not verification. Pick the driver and test style that fit the change:
+
+- **Real-interface (E2E):** exercise the actual interface the change exposes with the matching tool (`bash`/built binary for CLI, HTTP/API client for services, `bsk`/`browser` for web UI, `cua` for desktop GUI, `phone-harness` for mobile, `eval`, etc.).
+- **Property-based (when invariants apply):** when behavior has invariants or a wide input/state space, check them across generated inputs or transitions using the tool that fits the context (`bombadil`, `hypothesis`, `fast-check`, `proptest`, `schemathesis`, or custom generators).
+- **Boundary mocking allowed:** mock data and external I/O (fixtures, stubbed APIs, isolated temp dirs/DBs/containers) for determinism and safety, while still driving the real interface.
 
 **Gate:** IDENTIFY → RUN → READ → VERIFY → THEN claim
 
@@ -88,9 +92,9 @@ Every refactoring: small and safe, tested immediately, measurably better.
 ### Protocol
 
 1. **Assessment** - Baseline metrics, identify smells, classify debt
-2. **Safety Net** - Verify test coverage, add characterization tests
+2. **Safety Net** - Verify test coverage, add characterization tests (use the 2-imagined-edits rubric: break behavior → test must fail; change internals → test must pass; assert error types, not messages; prefer no test over a mock-heavy test)
 3. **Red-Green-Refactor** - Write failing test, minimal pass, improve design
-4. **Pattern Application** - SOLID, design patterns, functional transforms
+4. **Pattern Application** - SOLID, design patterns, functional transforms; migrate internal callers and delete legacy APIs + compat tests in the same wave; hunt constraint/workaround comments (`do not remove`, `must match X`), encode them as types/tests/lints, then delete the comment
 5. **Validation** - Measure improvements, verify behavior preserved
 
 ### Code Smells (5 Categories)
@@ -114,7 +118,7 @@ Every refactoring: small and safe, tested immediately, measurably better.
 
 **NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST**
 
-Random fixes waste time and create new bugs.
+Random fixes waste time and create new bugs. A guard is a fix only when the state it handles is legitimate — otherwise it hides the bug. After a deep dig, propose the cheap always-on signal (assertion, metric, log, or check) that would have surfaced it at first look.
 
 ### The Four Techniques
 

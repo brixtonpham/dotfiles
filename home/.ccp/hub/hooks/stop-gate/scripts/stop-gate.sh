@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
-# stop-gate — combined Stop runner for okf-stop + verify-stop.
-# Runs both checks on the same stdin JSON, at the same time, and merges any block
-# reasons into one Stop message so an agent never gets double-blocked and misses
-# the second gate. Each check has its own time limit (STOP_GATE_TIMEOUT, default
-# 12 s, under the hook's 15 s): when Claude Code killed the whole gate at 15 s, a
-# slow verify-stop also threw away the okf result.
+# stop-gate — Stop runner for `okf hook stop` (verification is a rule/skill
+# reminder, not a blocking Stop hook). Gives the check its own time limit
+# (STOP_GATE_TIMEOUT, default 12 s, under the hook's 15 s) so a hung check is
+# killed cleanly without hanging the harness.
 set -euo pipefail
 
-OKF_SCRIPT="${STOP_GATE_OKF_SCRIPT:-$HOME/.dotfiles/home/.ccp/hub/hooks/okf-stop/scripts/okf-stop.sh}"
-VERIFY_SCRIPT="${STOP_GATE_VERIFY_SCRIPT:-$HOME/.dotfiles/home/.ccp/hub/hooks/verify-stop/scripts/verify-stop.sh}"
+# The check is `okf hook stop`. STOP_GATE_OKF_SCRIPT names a script to run in its place (the tests use it).
+OKF_SCRIPT="${STOP_GATE_OKF_SCRIPT:-}"
 LIMIT="${STOP_GATE_TIMEOUT:-12}"
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/stop-gate.XXXXXX")
@@ -16,22 +14,31 @@ trap 'rm -rf "$work"' EXIT
 cat > "$work/in"
 reasons=()
 
-start_check() { # label script
-  [ -x "$2" ] || return 0
+start_check() { # label [script]
+  if [ -n "${2:-}" ]; then
+    [ -x "$2" ] || return 0
+    set -- "$1" bash "$2"
+  else
+    # No okf: nothing to check, and never a block.
+    local okf
+    okf=$(command -v okf || echo "$HOME/.local/share/mise/shims/okf")
+    [ -x "$okf" ] || return 0
+    set -- "$1" "$okf" hook stop
+  fi
+  local label=$1; shift
   # set -m gives the check its own process group, so a timeout kills its children too.
   set -m
   # No pipeline: $! must be the group leader for the kill below.
-  bash "$2" < "$work/in" > "$work/$1.out" 2>/dev/null &
-  echo $! > "$work/$1.pid"
+  "$@" < "$work/in" > "$work/$label.out" 2>/dev/null &
+  echo $! > "$work/$label.pid"
   set +m
 }
 
-start_check verify "$VERIFY_SCRIPT"
 start_check okf "$OKF_SCRIPT"
 
-# Wait for both, up to LIMIT seconds in total.
+# Wait up to LIMIT seconds in total.
 deadline=$(( $(date +%s) + LIMIT ))
-for label in verify okf; do
+for label in okf; do
   [ -f "$work/$label.pid" ] || continue
   pid=$(cat "$work/$label.pid")
   while kill -0 "$pid" 2>/dev/null && [ "$(date +%s)" -lt "$deadline" ]; do sleep 0.1; done
@@ -54,7 +61,6 @@ collect() { # label
   fi
 }
 
-collect verify
 collect okf
 
 if [ "${#reasons[@]}" -eq 0 ]; then

@@ -21,23 +21,26 @@ If the user hands over an existing review (another agent's reply, `REVIEW.md`, o
    - Fix hygiene failures before spending review tokens.
 
 ## Stage 1: Real-Environment Verification Pyramid
-Run executable proof **before** asking LLMs to read code:
-1. **L1 (Unit / Contract):** run the repo's full test suite.
-2. **L2 (Real Environment):**
+Run executable proof **before** asking LLMs to read code. Static checks and isolated unit tests are fast pre-checks, not verification:
+1. **Pre-checks (Static / Unit):** run lint, typecheck, and fast unit tests to catch obvious breaks early.
+2. **Real-Interface (E2E) + Property Verification (required proof):**
    - If `mise.toml` defines `verify`, run `mise run verify`.
-   - Otherwise run the real surface that matches the repo: **CLI/infra** → real binary + Podman / `me.ubuntu.home`; **Web UI** → `bsk` before/after screenshots + fresh subagent binary check (*"Does the evidence visibly show the discriminating state?"*; uncertain = fail); **macOS GUI** → `cua-driver` launch + screenshot.
+   - Drive the real interface matching the repo (mocked data and external I/O at the boundary are allowed): **CLI/infra** → real binary via `bash` + isolated fixture / Podman / `me.ubuntu.home`; **API/service** → real HTTP/RPC client calls; **Web UI** → `bsk` before/after screenshots + fresh subagent binary check (*"Does the evidence visibly show the discriminating state?"*; uncertain = fail); **macOS GUI** → `cua-driver` launch + screenshot; **Mobile** → `phone-harness`.
+   - Run **property-based tests** suited to the context/interface (e.g., `bombadil` for web/TUI state-machine invariants, `hypothesis`/`fast-check`/`proptest`/`schemathesis` or custom invariant generators for domain/API behavior).
 3. Auto-fix failures up to **3 retries** before proceeding. If blocked by missing auth/env, record `Not tested: <why> — risk: <what could break>` and continue.
 
 ## Stage 2: Right-Sized Run-Proven Review
 - **Panel size:** use the count and model the user named; otherwise **1–2** fresh reviewers for standard changes and **3** for high-risk, architectural, or multi-repo changes. State count and model up front.
 - **Isolation:** give each reviewer only the goal, scope, diff command, and test command. Never pass this session's reasoning. Tell each reviewer it is a subagent and must never run `harness-ops`.
 - **Distinct lenses:** assign non-overlapping lenses (e.g., correctness & edge cases; security, scope & FR drift; UX, design-system tokens & runtime perf).
-- **Run-proven bar:** every bug finding must include `file:line`, severity, confidence, and either a **runnable repro command (actual vs. expected)** or a concrete failing-input trace. Speculative claims without proof downgrade to `UNPROVEN-NOTE` and never enter the fix queue.
+- **Blast radius:** on risky, cross-boundary, or shared-format/wire/DB diffs, run the `blast-radius` skill to check what static symbol graphs miss and prove safety by running real code.
+- **Run-proven bar:** every bug finding must include `file:line`, severity, confidence, and either a **runnable repro command (actual vs. expected)** or a concrete failing-input trace. Exclude style, naming, and speculative future-risk comments outright; downgrade unproven claims to `UNPROVEN-NOTE` (never enter the fix queue) and track **dropped findings per reviewer** (count + reason).
 
 ## Stage 3: Autonomous Verdict → Fix → Loopback + Ratchet (max 2 rounds)
 1. **Verdict:** merge duplicates, then verify every finding against real code/tests (yourself or with one fresh strong verifier for large sets). Use `git show` / `git log -S` for regression claims. Mark each:
    - `CONFIRMED`: reproduced by a run, or the code path plainly proves it.
    - `REJECTED`: evidence shows it cannot happen (state why).
+   - `INCONCLUSIVE`: could not reproduce or rule out (`INCONCLUSIVE` never counts as a pass; list what blocks proof).
    - `NEEDS-HUMAN`: product intent, design taste, or access you lack (number it for the Proof Packet).
 2. **Fix:** fix all `CONFIRMED` findings worst-first (start from a failing test when possible), then re-run **Stage 1** (tests + `mise run verify` / UI proof).
 3. **Different-lens loopback:** send the fix diff to **one fresh reviewer** with a different lens: *"Does each fix remove the root cause, and did it break anything?"*
@@ -48,7 +51,7 @@ Run executable proof **before** asking LLMs to read code:
 1. Update `.okf/` (`okf validate --strict`), `README`, or skills if behavior changed; check rebase/merge conflicts against base branch.
 2. Present one **Proof Packet** (artifacts first):
    - **Verification Proof:** test pass counts, `mise run verify` output, before/after screenshot or recording paths.
-   - **Findings Ledger:** table with `source | claim | verdict | evidence | fix + test`.
+   - **Findings Ledger:** table with `source | claim | verdict | evidence | fix + test`, plus a **Dropped Findings** summary (`reviewer | dropped count | reasons`).
    - **Ratchet Proposal:** any lint/verify check to permanently eliminate a caught bug class.
    - **Needs Your Decision:** numbered `NEEDS-HUMAN` items (or `none`).
 
