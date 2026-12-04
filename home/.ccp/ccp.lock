@@ -1,5 +1,5 @@
 # Written by ccp: the version each source in ccp.toml is locked to.
-# Do not edit by hand; 'ccp source update' (or 'ccp project update' for a project) moves it.
+# Do not edit by hand; 'ccp source update' moves it.
 
 version = 1
 
@@ -8,25 +8,25 @@ version = 1
 commit = 'e8d1148a80d5a281d4247cffe320add3df017928'
 
 [sources.'anthropics/skills']
-commit = '1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064'
+commit = '6e83444ffacecd38b93d1be8381967de84a427f6'
 
 [sources.'cathrynlavery/diagram-design']
-commit = '795eec47fd376e5dda0b9e056a49520060cd2f13'
+commit = '8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6'
 
 [sources.'cursor/plugins']
-commit = '398a4386fc824cb5e5aa538b156fccc93c73857a'
+commit = 'dd030dda751effb4c09931ecf0179c138b1ffa58'
 
 [sources.'elayadesign/ai-design-skills']
 commit = '456d9e0d3e2d84c748bb143c6ca3d90c45e16213'
 
 [sources.'morluto/rea']
-commit = 'b655645608aeb68cf17a8632927e646b2e52a221'
+commit = '149378bddb71c16b45f60e556ab393205f773e0d'
 
 [sources.'pbakaus/impeccable']
-commit = '2b86d9c07b97d4bed7de23583e1bd1e58dd2baae'
+commit = 'c3f11b6c3eb7b1476aba3220d0cf45d2fa76aeb5'
 
 [sources.'samhvw8/claude-code-profile']
-commit = '187231b5e41779ca9c66916db6bddd262d7d7425'
+commit = '4caebb928f17f462a35c6f00564b9fb4c321ae96'
 
 [sources.'samhvw8/okf']
 commit = '6ed235ff0b44be030ec976e0be562a7722a3e47e'
@@ -34,14 +34,11 @@ commit = '6ed235ff0b44be030ec976e0be562a7722a3e47e'
 [sources.'samhvw8/skills-lab-public']
 commit = 'e93db2a2998030a20444c0e9e40c5f41672d0a04'
 
-[sources.'samhvw8/okf']
-commit = 'e053d1b2a8b8047c42608678d8fe0e9852262af9'
-
 [sources.'samhvw8/thinking-skills']
 commit = 'f857a6edb3a5634188baaf5ccac05e1ddb0caece'
 
 [sources.'scaccogatto/okf-skills']
-commit = 'c6591ece20f35299b0d483168b376d550787c735'
+commit = '3a0f679355b6f08dc6acbfb9ce528aa143bdee88'
 
 [sources.'typesafe-ai/skills']
 commit = '302eea662c54bca6730873fe245bec1d69ebc23d'

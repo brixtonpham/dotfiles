@@ -10,6 +10,14 @@ base_url = 'https://skills.sh'
 limit = 10
 
 [sources]
+[sources.'Barty-Bart/motion-graphics']
+registry = 'github'
+provider = 'git'
+url = 'https://github.com/Barty-Bart/motion-graphics.git'
+path = 'sources/Barty-Bart--motion-graphics'
+ref = 'main'
+installed = ['skills/sound-effects']
+
 [sources.'alchaincyf/huashu-design']
 registry = 'github'
 provider = 'git'
@@ -25,6 +33,13 @@ url = 'https://github.com/anthropics/skills.git'
 path = 'sources/anthropics--skills'
 ref = 'main'
 installed = ['skills/frontend-design']
+
+[sources.'brixtonpham/blendfleet']
+registry = 'manual'
+provider = 'git'
+url = 'https://github.com/brixtonpham/blendfleet'
+path = 'sources/brixtonpham--blendfleet'
+installed = ['skills/blendfleet']
 
 [sources.'cathrynlavery/diagram-design']
 registry = 'github'
