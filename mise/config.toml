@@ -97,6 +97,7 @@ tree-sitter = "latest"
 fnox = "latest"
 age = "latest"
 "github:dwisiswant0/git-coworktree" = "0.1.1"  # git coworktree add: copy-on-write worktrees; pinned, verify a new release with gh attestation verify before bumping
+turso = "latest"
 
 # Full install. Shared dotfiles and bootstrap entries are in conf.d/dotfiles.toml.
 [dotfiles]
