@@ -12,7 +12,7 @@
       ]
     },
     "notebooklm": {
-      "command": "/Users/namu10x/.local/bin/notebooklm-mcp",
+      "command": "/Users/namu10x/.local/share/mise/shims/notebooklm-mcp",
       "args": []
     },
     "cua-computer-use": {
