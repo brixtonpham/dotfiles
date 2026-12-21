@@ -5,18 +5,18 @@
       "args": []
     },
     "codegraph": {
-      "command": "/Users/samhv/.local/share/mise/shims/codegraph",
+      "command": "/Users/namu10x/.local/share/mise/shims/codegraph",
       "args": [
         "serve",
         "--mcp"
       ]
     },
     "notebooklm": {
-      "command": "/Users/samhv/.local/bin/notebooklm-mcp",
+      "command": "/Users/namu10x/.local/bin/notebooklm-mcp",
       "args": []
     },
     "cua-computer-use": {
-      "command": "/Users/samhv/.local/bin/cua-driver",
+      "command": "/Users/namu10x/.local/bin/cua-driver",
       "args": [
         "--mcp"
       ]
@@ -28,19 +28,19 @@
       "url": "https://voxtract.app/api/mcp"
     },
     "rea": {
-      "command": "/Users/samhv/.local/share/mise/shims/rea-agents",
+      "command": "/Users/namu10x/.local/share/mise/shims/rea-agents",
       "args": [
         "mcp"
       ],
       "env": {
-        "JAVA_HOME": "/Users/samhv/.local/share/mise/installs/java/temurin-21"
+        "JAVA_HOME": "/Users/namu10x/.local/share/mise/installs/java/temurin-21"
       }
     },
     "iphone": {
-      "command": "/Users/samhv/.local/share/mise/shims/iphone-control",
+      "command": "/Users/namu10x/.local/share/mise/shims/iphone-control",
       "args": [
         "--socket",
-        "/Users/samhv/.local/share/iphone-control/ctl.sock",
+        "/Users/namu10x/.local/share/iphone-control/ctl.sock",
         "mcp",
         "--local"
       ],
