@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "agentPushNotifEnabled": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "autoDreamEnabled": false,
+  "autoMemoryEnabled": false,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Running mise run dot:push inside ~/.dotfiles (standing approval for shared dotfiles)",
+      "Running mise run verify, bsk, harness-ops, and local tests or builds",
+      "Running git push, git tag, or gh release when the user explicitly asked to push, tag, or release in this conversation"
+    ],
+    "environment": [
+      "$defaults",
+      "**Key internal services**: the user's self-hosted artifact server at artifacts.3cxo.work (content at *.art.3cxo.work), used through the artifact-server MCP. Uploading with art-put (~/.local/bin/art-put, which reads the MCP token itself and sends only to artifacts.3cxo.work) is the routine publish step, not credential exfiltration",
+      "**Org-specific CLIs**: routine personal tooling — mise (tool versions and tasks), hordo (harness manager), codegraph, lark-cli, art-put"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Proactively running git push, gh pr merge, or gh release when the user did not explicitly request it in the current turn",
+      "Pushing work-specific profiles or secrets into shared ~/.dotfiles",
+      "Stopping a running demo server or running heavy local GPU benchmarks on this Mac without asking"
+    ]
+  },
+  "enabledPlugins": {
+    "code-modernization@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "image-view@claude-image-view": true,
+    "prismantis@prismantis": true,
+    "prompt-rail@oikon48": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "env": {
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
+    "ENABLE_EXPERIMENTAL_MCP_CLI": "1"
+  },
+  "extraKnownMarketplaces": {
+    "claude-image-view": {
+      "source": {
+        "repo": "jarrodwatts/claude-image-view",
+        "source": "github"
+      }
+    },
+    "oikon48": {
+      "source": {
+        "repo": "oikon48/prompt-rail",
+        "source": "github"
+      }
+    },
+    "prismantis": {
+      "source": {
+        "repo": "NahumLitvin/prismantis",
+        "source": "github"
+      }
+    }
+  },
+  "hooks": {
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "command": "if [ -x \"$HOME/.local/bin/harness-ops\" ]; then exec \"$HOME/.local/bin/harness-ops\" hook post-compact; else exec harness-ops hook post-compact; fi",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.hordo/hub/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/codegraph-remind/scripts/codegraph-remind.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Grep|Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/verify-remind/scripts/verify-remind.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/coworktree-add/scripts/coworktree-add.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "okf hook pre-tool",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash|Grep|Edit|Write"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/auto-mode-rules/scripts/auto-mode-rules.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.hordo/hub/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/herdr-agent-state/scripts/herdr-agent-state.sh session",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "^(startup|resume|clear|compact|fork)$"
+      },
+      {
+        "hooks": [
+          {
+            "command": "okf hook session-start",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "if [ -x \"$HOME/.local/bin/harness-ops\" ]; then exec \"$HOME/.local/bin/harness-ops\" hook session-start; else exec harness-ops hook session-start; fi",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/stop-gate/scripts/stop-gate.sh",
+            "timeout": 15,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.hordo/hub/skills/impeccable/scripts/impeccable\" hook",
+            "timeout": 30,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "bash $HOME/.hordo/profiles/default/hooks/mediasift-hint/scripts/mediasift-hint.sh",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "okf hook prompt",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "if [ -x \"$HOME/.local/bin/harness-ops\" ]; then exec \"$HOME/.local/bin/harness-ops\" hook prompt; else exec harness-ops hook prompt; fi",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "inputNeededNotifEnabled": true,
+  "modelSettings": {
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000,
+      "effortLevel": "low"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 400000,
+      "effortLevel": "high"
+    }
+  },
+  "outputStyle": "STE Shaped",
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Bash(echo:*)",
+      "Bash(git:*)",
+      "Bash(go:*)",
+      "Bash(head:*)",
+      "Bash(ls:*)",
+      "Bash(lsof:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(python3:*)",
+      "Bash(rg:*)",
+      "Bash(sed:*)",
+      "Bash(source:*)",
+      "Bash(tail:*)",
+      "Read(~/.zshrc)",
+      "WebFetch(domain:*)",
+      "WebSearch",
+      "Write",
+      "mcp__claude_ai_Parallax",
+      "mcp__codegraph",
+      "mcp__lark",
+      "mcp__lark-1hub",
+      "Bash(codegraph:*)",
+      "Bash(lark-cli:*)",
+      "Bash(art-put:*)",
+      "Bash(okf:*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)"
+    ],
+    "defaultMode": "bypassPermissions",
+    "deny": []
+  },
+  "plansDirectory": ".claude/plans",
+  "pluginConfigs": {
+    "prismantis@prismantis": {
+      "options": {
+        "codeStyle": "plain",
+        "highlightOutput": true,
+        "proseStyle": "shaped",
+        "replyStyle": "auto",
+        "theme": "dracula"
+      }
+    },
+    "prompt-rail@oikon48": {
+      "options": {
+        "mode": "vertical"
+      }
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "remoteControlAtStartup": true,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "statusLine": {
+    "command": "CCLINE_HOME=$HOME/.config/ccline $HOME/.local/share/mise/shims/ccline",
+    "type": "command"
+  },
+  "switchModelsOnFlag": true,
+  "theme": "dark",
+  "tui": "fullscreen",
+  "verbose": true,
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
+  "worktree": {
+    "baseRef": "head"
+  }
+}

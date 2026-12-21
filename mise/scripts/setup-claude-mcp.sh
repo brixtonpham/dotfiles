@@ -52,6 +52,16 @@ setup_claude_mcp() {
         log_success "Claude Notion MCP setup completed"
     fi
 
+    # Setup Voxtract MCP
+    if claude mcp get voxtract >/dev/null 2>&1; then
+        log_info "Claude Voxtract MCP already configured, skipping"
+    elif ! claude mcp add -s user --transport http voxtract https://voxtract.app/api/mcp; then
+        log_error "Failed to add Claude Voxtract MCP server"
+        return 1
+    else
+        log_success "Claude Voxtract MCP setup completed"
+    fi
+
     # Setup REA MCP (npm:rea-agents, run from its mise shim)
     local rea_bin="$HOME/.local/share/mise/shims/rea-agents"
     local java_home="$HOME/.local/share/mise/installs/java/temurin-21"
@@ -87,8 +97,54 @@ setup_claude_mcp() {
                     | .args = ["mcp"]
                     | .env = ({"JAVA_HOME": $jh} + (if $gh != "" then {"GHIDRA_INSTALL_DIR": $gh} else {} end))
                 )
-            ' "$cfg" > "$tmp" && mv "$tmp" "$cfg"; then
+            ' "$cfg" > "$tmp" && cat "$tmp" > "$cfg" && rm -f "$tmp"; then
                 log_info "Updated REA MCP in $cfg"
+            else
+                rm -f "$tmp"
+            fi
+        done
+    fi
+
+    # Setup iphone-control MCP (github:Derrors/iphone-control, run from its mise shim)
+    local iphone_bin="$HOME/.local/share/mise/shims/iphone-control"
+    local iphone_args=(mcp --local)
+    local iphone_args_json='["mcp","--local"]'
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        # launchd starts the daemon without XDG_RUNTIME_DIR, so it binds under ~/.local/share.
+        local iphone_sock="$HOME/.local/share/iphone-control/ctl.sock"
+        iphone_args=(--socket "$iphone_sock" mcp --local)
+        iphone_args_json=$(jq -n --arg sock "$iphone_sock" '["--socket", $sock, "mcp", "--local"]')
+    fi
+
+    if claude mcp get iphone >/dev/null 2>&1; then
+        log_info "Claude iphone MCP already configured, skipping"
+    elif [[ ! -x "$iphone_bin" ]]; then
+        log_info "iphone-control not installed by mise, skipping iphone MCP setup"
+    elif ! claude mcp add iphone -s user -e IPHONE_CONTROL_LANG=en -- "$iphone_bin" "${iphone_args[@]}"; then
+        log_error "Failed to add Claude iphone MCP server"
+        return 1
+    else
+        log_success "Claude iphone MCP setup completed"
+    fi
+
+    # Keep iphone MCP in sync in omp (~/.omp/agent/mcp.json) and agy (~/.gemini/config/mcp_config.json)
+    if [[ -x "$iphone_bin" ]] && command -v jq >/dev/null 2>&1; then
+        local cfg tmp
+        for cfg in "$HOME/.omp/agent/mcp.json" "$HOME/.gemini/config/mcp_config.json"; do
+            [[ -f "$cfg" ]] || continue
+            tmp=$(mktemp)
+            if jq --arg cmd "$iphone_bin" --argjson args "$iphone_args_json" '
+                (has("$schema")) as $is_omp |
+                .mcpServers = (.mcpServers // {}) |
+                .mcpServers.iphone = (
+                    (.mcpServers.iphone // {})
+                    | (if $is_omp then .type = "stdio" else . end)
+                    | .command = $cmd
+                    | .args = $args
+                    | .env = ((.env // {}) + {"IPHONE_CONTROL_LANG": "en"})
+                )
+            ' "$cfg" > "$tmp" && cat "$tmp" > "$cfg" && rm -f "$tmp"; then
+                log_info "Updated iphone MCP in $cfg"
             else
                 rm -f "$tmp"
             fi

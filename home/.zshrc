@@ -374,14 +374,16 @@ rgv-show() {
 }
 
 # =============================================================================
-# ccp (Claude Code Profile Manager)
+# hordo (Harness Ordo)
 # =============================================================================
 
-if command -v ccp &> /dev/null; then
+if command -v hordo &> /dev/null; then
   claude() {
     if [[ $# -gt 0 && "$1" != -* ]]; then
-      if [[ -z "$_CLAUDE_SUBCMDS" || "$_CLAUDE_BIN_MT" != "$(stat -f%m "$(command -v claude)" 2>/dev/null)" ]]; then
-        _CLAUDE_BIN_MT="$(stat -f%m "$(command -v claude)" 2>/dev/null)"
+      local _cc_mt=""
+      zmodload -F zsh/stat b:zstat 2>/dev/null && zstat -A _cc_mt +mtime -- "${commands[claude]}" 2>/dev/null
+      if [[ -z "$_CLAUDE_SUBCMDS" || "$_CLAUDE_BIN_MT" != "$_cc_mt" ]]; then
+        _CLAUDE_BIN_MT="$_cc_mt"
         _CLAUDE_SUBCMDS=" $(command claude --help 2>/dev/null | sed -n '/^Commands:/,/^$/p' | sed -n 's/^  \([a-z|_-]*\).*/\1/p' | tr '|' '\n' | xargs) "
       fi
       if [[ "$_CLAUDE_SUBCMDS" == *" $1 "* ]]; then
@@ -401,12 +403,13 @@ if command -v ccp &> /dev/null; then
 
   alias claude-reset='unset _CLAUDE_SUBCMDS _CLAUDE_BIN_MT'
 
-  ccp-use() {
-    ccp use "$@"
+  hordo-use() {
+    hordo use "$@"
     if command -v mise &> /dev/null && [[ -f mise.toml ]]; then
       eval "$(mise env)"
     fi
   }
+  ccp-use() { hordo-use "$@"; }
 else
   alias claude="claude --thinking-display summarized"
 fi

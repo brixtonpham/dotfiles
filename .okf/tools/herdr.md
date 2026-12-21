@@ -5,7 +5,7 @@ description: "The herdr TUI, the Herdr desktop app and herdr-core: what each one
 resource: https://herdr.dev/
 tags: [herdr, agents, terminal, mise, homebrew]
 status: stable
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-10T09:30:00Z }
+generated: { by: antigravity/gemini, at: '2026-12-05T16:36:00Z' }
 stale_after: 2027-02-09
 sources:
   - id: tui-agents
@@ -66,7 +66,7 @@ Never start the app with `open -a Herdr` from a shell or an agent: `open` hands 
 
 # Agent messaging
 
-`agent-ops` (formerly `agent-msg`) drives Herdr terminals through termctl's `hc` backend. `spawn` needs a running core, so a core never starts with an agent's environment. A spawned agent opens as a tab in the caller's space, or in its folder's space when started from outside Herdr. Long jobs on `homebox` stay in tmux.
+`agent-ops` (formerly `agent-msg`) drives Herdr terminals through termctl's `hc` backend. `spawn` needs a running core, so a core never starts with an agent's environment. With `--where auto` (default), a spawned agent joins the caller's or job's tab via `herdr.tab` (up to 12 panes); `--where tab` opens a new tab in that space (or the folder's space from outside Herdr), and `--where window` opens a new space. `harness-ops mark` / `--mark` writes `termctl_job`, `termctl_role`, `termctl_task`, and `termctl_title` labels rendered natively by the local `termctl-pane` Herdr header mod (`termctl` layout). Long jobs on `homebox` stay in tmux.
 
 # Privacy
 

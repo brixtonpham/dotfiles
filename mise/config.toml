@@ -18,16 +18,15 @@ binstall = true
 credential_command = '"$HOME"/.local/share/mise/installs/gh/latest/*/bin/gh auth token'
 
 [tools]
-go = "1.27.4"
+go = { version = "latest", minimum_release_age = "0s" }
 jq = "latest"
 node = "26"
-python = "3.15"
+python = { version = "latest" }
 rust = { version = "latest", mr_boxington = true }
-shellcheck = "latest"
 uv = "latest"
 yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
 yq = "latest"
-neovim = "0.12"
+neovim = { version = "latest" }
 rg = "latest"
 starship = "latest"
 zoxide = "latest"
@@ -36,22 +35,20 @@ usage = "latest"
 bun = "latest"
 kubectl = "latest"
 pnpm = "latest"
-"github:samhvw8/claude-code-profile" = { version = "latest", minimum_release_age = "0s" }
+"github:samhvw8/harness-ordo" = { version = "latest", minimum_release_age = "0s" }
 wrangler = "latest"
 "pipx:it2" = "0.2.3"   # pinned after code review; see .okf/tools/it2.md before bumping
-"npm:cf" = "latest"
+"npm:cf" = { version = "latest", minimum_release_age = "0s" }
 claude = { version = "latest", minimum_release_age = "0s" }
 gcloud = "594.0.1"
-"npm:impeccable" = "latest"
+"npm:impeccable" = { version = "latest", minimum_release_age = "0s", depends = ["github:samhvw8/harness-ordo"], postinstall = "bash $HOME/.dotfiles/mise/scripts/impeccable-postinstall.sh" }
 "github:colbymchenry/codegraph" = { version = "latest", minimum_release_age = "0s" }
 "pipx:fal" = "1.84.1"
-antigravity-cli = "latest"
+antigravity-cli = { version = "latest", minimum_release_age = "0s" }
 pandoc = "latest"
 pi = { version = "latest", minimum_release_age = "0s" }
-"npm:@companion-ai/feynman" = { version = "latest", trust_policy_excludes = ["pi-subagents@0.71.0"] }  # maintainer publishes manually since 0.37.2; 0.71.0 verified vs git tag 2026-09-25
 "github:can1357/oh-my-pi" = { version = "latest", minimum_release_age = "0s" }
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }  # postinstall copies the platform binary into bin/
-"npm:@rynfar/meridian" = "latest"
 "github:Tencent/BrowserSkill" = { version = "latest", version_prefix = "cli-v" }
 fzf = "latest"
 fd = "latest"
@@ -59,7 +56,7 @@ bat = "latest"
 atuin = "latest"
 "pipx:nvitop" = { version = "latest", os = ["linux"] }
 "pipx:huggingface_hub" = "latest"
-gh = "latest"
+gh = { version = "latest", minimum_release_age = "0s" }
 "github:sharkdp/hyperfine" = "latest"
 "pipx:cua" = { version = "latest", uvx_args = "--python 3.13" }
 mr-boxington = "latest"
@@ -68,25 +65,24 @@ java = "temurin-21"
 "npm:rea-agents" = { version = "latest", minimum_release_age = "0s" }
 "github:gitleaks/gitleaks" = "latest"
 rclone = "latest"
-"aqua:rhysd/actionlint" = "latest"
 "pipx:vastai" = { version = "latest", uvx_args = "--python 3.14" }  # pillow has no cp315 wheel yet; drop when it does
 "pipx:samhvw8/mediasift" = { version = "latest", uvx_args = "--python 3.13" }   # onnxruntime has no cp315 wheel yet; agent media sensor (~/workspace/tools/mediasift); `mise install -f` moves to the newest commit
 "go:github.com/samhvw8/pastewise" = { version = "latest", minimum_release_age = "0s" }  # tables from any app -> Notes/Slack/chat/PNG (~/workspace/tools/pastewise); then `pastewise alfred install`
 "github:samhvw8/paperhunt" = { version = "latest", minimum_release_age = "0s" }
 "github:samhvw8/termctl" = { version = "latest", minimum_release_age = "0s" }  # termctl + harness-ops, used by the agent-ops skill (~/workspace/tools/termctl)  # multi-source paper search, downloader & replication bundler (~/workspace/tools/paperhunt)
 # Parallax CLI for omp and agy (parallax-cli skill), from dl.3cxo.work; bump the pin after `make release-cli` in ~/workspace/tools/parallax
-"http:parallax" = { version = "2026.11.12", url = 'https://dl.3cxo.work/parallax/{{ version }}/parallax-{{ version }}-{{ os() }}-{{ arch() }}.zip' }
+"http:parallax" = { version = "2026.12.18.1", url = 'https://dl.3cxo.work/parallax/{{ version }}/parallax-{{ version }}-{{ os() }}-{{ arch() }}.zip' }
 "aqua:ast-grep/ast-grep" = "latest"
 lima = "latest"
 podman = { version = "latest", os = ["macos"] }  # podman-remote; its VM runs on vfkit + gvproxy below (helper_binaries_dir in ~/.config/containers/containers.conf, per Mac)
 "github:containers/gvisor-tap-vsock" = { version = "latest", os = ["macos"] }  # gvproxy, podman machine networking
 "github:crc-org/vfkit" = { version = "latest", os = ["macos"] }  # applehv VM runner for podman machine
-"pipx:osxphotos" = { version = "latest", uvx_args = "--python 3.12" }
+"pipx:osxphotos" = { version = "latest", uvx_args = "--python 3.12" } # download icloud photos; cp312 wheel only, so pin to 3.12 until cp313 wheel is available
 "pipx:edge-tts" = "7.3.1"
 "npm:@larksuiteoapi/lark-mcp" = "latest"
 "github:larksuite/cli" = { version = "latest", minimum_release_age = "0s" }
 herdr = "latest"
-"github:bendlang/bend" = "2.0.40"
+"github:bendlang/bend" = { version = "latest", minimum_release_age = "0s" }
 "npm:@elevenlabs/cli" = "1.9.0"
 "npm:firebase-tools" = "latest"
 dotnet = "10"
@@ -94,16 +90,23 @@ dotnet = "10"
 "github:asmvik/yabai" = { version = "latest", os = ["macos"] }  # scripting addition only: Spaceward moves bsk windows with it; see .okf/tools/spaces.md
 tree-sitter = "latest"
 "github:samhvw8/okf" = { version = "latest", minimum_release_age = "0s" }
+"github:samhvw8/eleganchart" = { version = "latest", minimum_release_age = "0s" }
 fnox = "latest"
 age = "latest"
-"github:dwisiswant0/git-coworktree" = "0.1.1"  # git coworktree add: copy-on-write worktrees; pinned, verify a new release with gh attestation verify before bumping
+"github:dwisiswant0/git-coworktree" = { version = "latest" }
+"github:mattzcarey/everystate" = { version = "latest", minimum_release_age = "0s" }
+"github:leostera/spock" = { version = "latest", minimum_release_age = "0s" }
+codex= { version = "latest", minimum_release_age = "0s" }
+"npm:@antithesishq/bombadil" = "latest"
+"npm:agent-messenger" = { version = "latest", minimum_release_age = "0s" }
+"github:Derrors/iphone-control" = { version = "latest", minimum_release_age = "0s" }
 turso = "latest"
 
 # Full install. Shared dotfiles and bootstrap entries are in conf.d/dotfiles.toml.
 [dotfiles]
 "~/.config/mise/config.toml" = { source = "~/.dotfiles/mise/config.toml", mode = "symlink" }
 "~/.zshrc" = { source = "~/.dotfiles/home/.zshrc", mode = "symlink" }
-# agy (antigravity-cli above): only the files committed here are linked; ccp
+# agy (antigravity-cli above): only the files committed here are linked; hordo
 # writes AGENTS.md, GEMINI.md, agents/, rules/ and skills/ beside them.
 "~/.gemini/config" = { source = "~/.dotfiles/home/.gemini/config", mode = "symlink-each", manifest = "git" }
 "~/.gemini/antigravity-cli" = { source = "~/.dotfiles/home/.gemini/antigravity-cli", mode = "symlink-each", manifest = "git" }
@@ -111,6 +114,7 @@ turso = "latest"
 [bootstrap.packages]
 "brew-cask:herdr-app" = { os = "macos" }  # self-updates; herdr-core: `mise run herdr-core:install`
 "brew-cask:google-chrome" = { os = "macos" }  # self-updates; bsk drives it
+"brew-cask:cuadriver" = { os = "macos" }  # upgraded by `mise run cua:update`, which dot:up runs
 # Desktop apps for full installs only: a minimal install adds no casks, so it
 # never shares /opt/homebrew/Caskroom with a Homebrew someone installs later.
 "brew-cask:macfuse" = { os = "macos" }
@@ -125,6 +129,8 @@ turso = "latest"
 "apt:build-essential" = "latest"
 "apt:terminator" = "latest"
 "apt:zip" = "latest"
+"brew:z3" = { os = "macos" }
+"apt:z3" = "latest"
 
 # macOS preferences; apply with `mise bootstrap macos defaults apply`, then
 # `killall Dock`. Native edge tiling stays off: Spaceward places windows.
@@ -153,18 +159,18 @@ apps = ["/Applications/Stats.app", "/Applications/Thaw.app", "/Applications/Vors
 
 [bootstrap.hooks]
 post-tools = [
-    # ~/.claude belongs to ccp (`ccp use -g` repoints it), so it is not a
+    # ~/.claude belongs to hordo (`hordo use -g` repoints it), so it is not a
     # [dotfiles] entry; this only creates it when missing.
-    "mise exec -- bash $HOME/.dotfiles/mise/scripts/setup-ccp.sh",
+    "mise exec -- bash $HOME/.dotfiles/mise/scripts/setup-hordo.sh",
     "mise exec -- bash $HOME/.dotfiles/mise/scripts/setup-claude-mcp.sh",
     "mise exec -- bash $HOME/.dotfiles/mise/scripts/setup-claude-trust.sh",
     "bash $HOME/.dotfiles/mise/scripts/setup-font-linux.sh",
 ]
 
 
-# cua-driver is not a [tools] entry; mise/scripts/cua-driver.sh explains why.
+# cua-driver is the brew-cask:cuadriver package, not a [tools] entry; mise/scripts/cua-driver.sh explains why.
 [tasks."cua:install"]
-description = "Install or upgrade cua-driver with its own installer and register its MCP server"
+description = "Install or upgrade the cua-driver cask, refresh its hordo hub skill and register its MCP server"
 alias = "cua:update"
 run = "bash $HOME/.dotfiles/mise/scripts/cua-driver.sh"
 

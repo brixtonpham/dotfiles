@@ -3,27 +3,77 @@
 # =============================================================================
 # Pull the latest main from origin (mise run dot:pull). On main, local commits
 # from dot:save are rebased on top and uncommitted edits are stashed around the
-# pull. On any other branch, main is fast-forwarded without switching to it.
+# pull; if origin/main was force-pushed, rewritten upstream commits are dropped
+# rather than replayed. On any other branch, main is updated without switching
+# unless local main has unpushed commits.
 # On a fork with an `upstream` remote, upstream's main is then merged in (a
 # merge, not a rebase, so commits already on origin keep their hashes and
-# dot:push never needs a force push). The origin pull uses --rebase=merges so
-# an unpushed upstream merge is kept, not flattened into replayed commits.
+# dot:push never needs a force push). The origin rebase uses --rebase-merges so
+# an unpushed upstream merge is kept, not flattened into replayed commits. If
+# upstream/main was force-pushed, the merge stops: a plain merge would bring
+# every rewritten commit in twice, so that merge needs a hand-picked base.
 # =============================================================================
 
 set -euo pipefail
 
-DOTFILES_DIR="$HOME/.dotfiles"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 BRANCH="main"
+source "$SCRIPT_DIR/dot-git.sh"
 
-current="$(git -C "$DOTFILES_DIR" symbolic-ref --short -q HEAD || true)"
+old_origin="$(dot_git rev-parse --verify -q "refs/remotes/origin/$BRANCH" || true)"
+dot_git fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+new_origin="$(dot_git rev-parse "refs/remotes/origin/$BRANCH")"
+
+current="$(dot_git symbolic-ref --short -q HEAD || true)"
 if [ "$current" = "$BRANCH" ]; then
-    git -C "$DOTFILES_DIR" pull --rebase=merges --autostash origin "$BRANCH"
-    if git -C "$DOTFILES_DIR" remote get-url upstream >/dev/null 2>&1; then
-        git -C "$DOTFILES_DIR" pull --no-rebase --no-edit --autostash upstream "$BRANCH"
+    head_sha="$(dot_git rev-parse HEAD)"
+    if [ "$head_sha" = "$new_origin" ]; then
+        echo "Current branch $BRANCH is up to date."
+    else
+        # Pick the upstream base so a force-pushed origin/main drops rewritten
+        # upstream commits instead of replaying them:
+        # 1. If this fetch saw origin/main rewritten and HEAD is at/ahead/behind
+        #    old_origin, rebase from old_origin (works even without reflogs).
+        # 2. Otherwise try --fork-point (handles a prior manual `git fetch`).
+        # 3. Otherwise fall back to plain rebase onto origin/main.
+        rebase_from=""
+        if [ -n "$old_origin" ] && ! dot_git merge-base --is-ancestor "$old_origin" "$new_origin" 2>/dev/null; then
+            if dot_git merge-base --is-ancestor "$old_origin" HEAD 2>/dev/null \
+                || dot_git merge-base --is-ancestor HEAD "$old_origin" 2>/dev/null; then
+                rebase_from="$old_origin"
+            fi
+        fi
+        if [ -z "$rebase_from" ]; then
+            rebase_from="$(dot_git merge-base --fork-point "refs/remotes/origin/$BRANCH" HEAD 2>/dev/null || true)"
+        fi
+        if [ -n "$rebase_from" ]; then
+            dot_git rebase --rebase-merges --autostash --onto "$new_origin" "$rebase_from"
+        else
+            dot_git rebase --rebase-merges --autostash "$new_origin"
+        fi
+    fi
+    if dot_git remote get-url upstream >/dev/null 2>&1; then
+        old_upstream="$(dot_git rev-parse --verify -q "refs/remotes/upstream/$BRANCH" || true)"
+        dot_git fetch upstream "+refs/heads/$BRANCH:refs/remotes/upstream/$BRANCH"
+        new_upstream="$(dot_git rev-parse "refs/remotes/upstream/$BRANCH")"
+        if [ -n "$old_upstream" ] && ! dot_git merge-base --is-ancestor "$old_upstream" "$new_upstream" 2>/dev/null; then
+            echo "upstream/$BRANCH was force-pushed ($old_upstream -> $new_upstream); not merging." >&2
+            echo "Merge it by hand with the rewritten twin of the old upstream tip as the merge base." >&2
+            exit 1
+        fi
+        dot_git merge --no-edit --autostash "$new_upstream"
     fi
 else
-    # Refuses a non-fast-forward rather than rewriting the local branch.
-    git -C "$DOTFILES_DIR" fetch origin "$BRANCH:$BRANCH"
-    echo "Updated $BRANCH; still on ${current:-a detached HEAD}."
+    local_main="$(dot_git rev-parse --verify -q "refs/heads/$BRANCH" || true)"
+    if [ -z "$local_main" ] \
+        || dot_git merge-base --is-ancestor "$local_main" "$new_origin" 2>/dev/null \
+        || { [ -n "$old_origin" ] && dot_git merge-base --is-ancestor "$local_main" "$old_origin" 2>/dev/null; }; then
+        dot_git branch -f "$BRANCH" "$new_origin"
+        echo "Updated $BRANCH; still on ${current:-a detached HEAD}."
+    else
+        echo "Refusing to overwrite local $BRANCH: it has commits not on origin/$BRANCH." >&2
+        exit 1
+    fi
 fi
-git -C "$DOTFILES_DIR" log --oneline -1 "$BRANCH"
+dot_git log --oneline -1 "$BRANCH"

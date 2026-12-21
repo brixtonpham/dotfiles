@@ -1,0 +1,153 @@
+{
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Running mise run dot:push inside ~/.dotfiles (standing approval for shared dotfiles)",
+      "Running mise run verify, bsk, harness-ops, and local tests or builds",
+      "Running git push, git tag, or gh release when the user explicitly asked to push, tag, or release in this conversation"
+    ],
+    "environment": [
+      "$defaults",
+      "**Key internal services**: the user's self-hosted artifact server at artifacts.3cxo.work (content at *.art.3cxo.work), used through the artifact-server MCP. Uploading with art-put (~/.local/bin/art-put, which reads the MCP token itself and sends only to artifacts.3cxo.work) is the routine publish step, not credential exfiltration",
+      "**Org-specific CLIs**: routine personal tooling — mise (tool versions and tasks), hordo (harness manager), codegraph, lark-cli, art-put"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Proactively running git push, gh pr merge, or gh release when the user did not explicitly request it in the current turn",
+      "Pushing work-specific profiles or secrets into shared ~/.dotfiles",
+      "Stopping a running demo server or running heavy local GPU benchmarks on this Mac without asking"
+    ]
+  },
+  "enabledPlugins": {
+    "code-modernization@claude-plugins-official": true,
+    "image-view@claude-image-view": true,
+    "prismantis@prismantis": true,
+    "prompt-rail@oikon48": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "env": {},
+  "extraKnownMarketplaces": {
+    "claude-image-view": {
+      "source": {
+        "repo": "jarrodwatts/claude-image-view",
+        "source": "github"
+      }
+    },
+    "oikon48": {
+      "source": {
+        "repo": "oikon48/prompt-rail",
+        "source": "github"
+      }
+    },
+    "prismantis": {
+      "source": {
+        "repo": "NahumLitvin/prismantis",
+        "source": "github"
+      }
+    }
+  },
+  "inputNeededNotifEnabled": true,
+  "model": "fable",
+  "modelSettings": {
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto",
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "high"
+    }
+  },
+  "outputStyle": "STE Shaped",
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Bash(echo:*)",
+      "Bash(git:*)",
+      "Bash(go:*)",
+      "Bash(head:*)",
+      "Bash(ls:*)",
+      "Bash(lsof:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(python3:*)",
+      "Bash(rg:*)",
+      "Bash(sed:*)",
+      "Bash(source:*)",
+      "Bash(tail:*)",
+      "Read(~/.zshrc)",
+      "WebFetch(domain:*)",
+      "WebSearch",
+      "Write",
+      "mcp__claude_ai_Parallax",
+      "mcp__codegraph",
+      "mcp__lark",
+      "mcp__lark-1hub",
+      "Bash(codegraph:*)",
+      "Bash(lark-cli:*)",
+      "Bash(art-put:*)",
+      "Bash(okf:*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "pluginConfigs": {
+    "prismantis@prismantis": {
+      "options": {
+        "codeStyle": "plain",
+        "highlightOutput": true,
+        "proseStyle": "shaped",
+        "replyStyle": "auto",
+        "theme": "dracula"
+      }
+    },
+    "prompt-rail@oikon48": {
+      "options": {
+        "mode": "vertical"
+      }
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "remoteControlAtStartup": true,
+  "skipWorkflowUsageWarning": true,
+  "switchModelsOnFlag": true,
+  "theme": "dark",
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
+  "worktree": {
+    "baseRef": "head"
+  }
+}

@@ -3,8 +3,11 @@
   "allowNonWorkspaceAccess": true,
   "altScreenMode": "always",
   "enableTerminalSandbox": true,
-  "model": "Gemini 4 Neon (Medium)",
+  "model": "Orchestrator (Neon)",
   "notifications": true,
+  "orchestrator": {
+    "planner": "Gemini Neon (XHigh)"
+  },
   "permissions": {
     "allow": [
       "command(art-put*)",
@@ -53,7 +56,6 @@
   },
   "pickerGrouping": "grouped",
   "showFeedbackSurvey": false,
-  "showTips": false,
   "statusLine": {
     "type": "command",
     "command": "CCLINE_HOME=$HOME/.config/ccline $HOME/.local/share/mise/shims/ccline",
@@ -73,6 +75,20 @@
     "/Users/samhv/.cache/agent-ops/2026-11-22-ab-context/arm-a",
     "/Users/samhv/workspace/work/growtrics",
     "/Users/samhv/workspace/apps/TabOrdo",
-    "/Users/samhv/workspace/tools/claude-code-profile"
+    "/Users/samhv/workspace/tools/claude-code-profile",
+    "/Users/samhv/workspace/apps/unrot",
+    "/Users/samhv/workspace/tools/okf",
+    "/Users/samhv/workspace/apps/voxtract/.okf",
+    "/Users/samhv/workspace/tools/termctl",
+    "/Users/samhv/workspace/tools/parallax",
+    "/Users/samhv/workspace/tools/paddleocr-vl-pipeline",
+    "/Users/samhv/workspace/tools/macro-pulse",
+    "/Users/samhv/workspace/oss/prismantis",
+    "/Users/samhv/workspace/apps/menhly",
+    "/Users/samhv/workspace",
+    "/Users/samhv/workspace/tools/alfred-clipex-fuzzy",
+    "/Users/samhv/workspace/oss/drafft-ink",
+    "/Users/samhv/workspace/libs/pixcode",
+    "/Users/samhv/workspace/oss/artifact-server"
   ]
 }

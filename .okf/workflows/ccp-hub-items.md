@@ -42,6 +42,7 @@ Keep `skills/impeccable/scripts/impeccable" hook` in that command: the engine ma
 the hook as wired. Without the match, `impeccable context` can write a second hook entry.
 
 Do not run `npx impeccable install` or `impeccable hooks on` for this: they write hook entries outside ccp.
+`"npm:impeccable"` in `mise/config.toml` runs `mise/scripts/impeccable-postinstall.sh` as its `postinstall` hook so `ccp source update pbakaus/impeccable` stays in sync on bare `mise up` or `mise install`.
 After `ccp source update` changes the pinned engine, run the launcher once with `engine-probe` and with
 `npm:impeccable` off `PATH` to fill the pinned cache. Otherwise the launcher uses the older or newer engine on `PATH`.
 
@@ -92,16 +93,9 @@ These are not in the repository and need a manual copy for each profile:
 
 # Output styles
 
-ccp has no output-style item type. Styles live in `hub/output-styles/`, and
-`~/.claude/output-styles` is a symlink to that folder, made by hand:
-
-```bash
-ln -s ~/.ccp/hub/output-styles ~/.claude/output-styles
-```
-
-Bootstrap does not make this link. Make it again on a new machine. The default
-style is the `outputStyle` key in the profile's `settings-fragment.json`. Put it
-in `settings.json` too, so it works before ccp rebuilds that file. The default
-profile uses `STE Lite` (`hub/output-styles/ste-lite.md`).
+ccp manages `output-styles` as a hub item type linked in `profile.toml`.
+Styles live in `hub/output-styles/`.
+`ccp profile style --profile <name>` selects the active style in `settings-fragment.json` and `settings.json`, and propagates it to Claude Code, `agy` (`GEMINI.md`), `omp` (`APPEND_SYSTEM.md`), `opencode` (`output-style.md`), and `pi` (`APPEND_SYSTEM.md`).
+The active default style is `STE Shaped` (`hub/output-styles/ste-shaped.md`).
 
 [^check]: dot-check.py

@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "davinci_resolve": {
+      "command": "/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Applications/ResolveMCP",
+      "args": []
+    },
     "codegraph": {
       "command": "/Users/samhv/.local/share/mise/shims/codegraph",
       "args": [
@@ -20,14 +24,28 @@
     "grep": {
       "url": "https://mcp.grep.app"
     },
+    "voxtract": {
+      "url": "https://voxtract.app/api/mcp"
+    },
     "rea": {
       "command": "/Users/samhv/.local/share/mise/shims/rea-agents",
       "args": [
         "mcp"
       ],
       "env": {
-        "JAVA_HOME": "/Users/samhv/.local/share/mise/installs/java/temurin-21",
-        "GHIDRA_INSTALL_DIR": "/Users/samhv/.local/share/ghidra/ghidra_12.1.4_PUBLIC"
+        "JAVA_HOME": "/Users/samhv/.local/share/mise/installs/java/temurin-21"
+      }
+    },
+    "iphone": {
+      "command": "/Users/samhv/.local/share/mise/shims/iphone-control",
+      "args": [
+        "--socket",
+        "/Users/samhv/.local/share/iphone-control/ctl.sock",
+        "mcp",
+        "--local"
+      ],
+      "env": {
+        "IPHONE_CONTROL_LANG": "en"
       }
     }
   }

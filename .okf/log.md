@@ -1,7 +1,86 @@
 # Update Log
 
+## 2026-12-19
+* 19:25 **Update**: Installed github:leostera/spock and brew:z3/apt:z3 in mise/config.toml, uninstalled orphaned http:tla2tools@1.7.4 (kept java temurin-21), added hub skill skills/spock, updated create-formal-verification-skill (TLA+ everystate + Spock + Lean 4) and statechart (removed routine Java TLC cross-check), linked to default and growtrics, and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: ~0.3 KB spock skill frontmatter per session.
+* 08:07 **Update**: Migration: removed static hub copy of agent-ops from dotfiles and installed skills/agent-ops from samhvw8/termctl via ccp; synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: nothing new.
+
+## 2026-12-17
+* 22:08 **Update**: Fixed cross-platform zstat mtime check in home/.zshrc claude() and updated zi fork base from next to main in zsh-plugin-forks.md
+* 16:15 **Update**: Install github:samhvw8/eleganchart via mise and skills/eleganchart via ccp; sync statechart fallback and ~/AGENTS.md
+* 15:55 **Update**: Made agy custom-agent blocking an opt-in local toggle (agy-custom-agents on|off|status) backed by ~/.gemini/config/.disable-custom-agents; removed global agents symlink from mise/config.toml.
+* 09:26 **Update**: Removed the hook agent-teams-send-gate from the growtrics profile and the hub (Sam, 17 Dec 2026). Teams reads and sends through agent-teams no longer stop for a question. The rule agent-teams.md and the skill still ask the agent to get approval.
+* 00:26 **Update**: Disabled custom subagents in agy by symlinking ~/.gemini/config/agents to mise/empty-dir and adding fail-closed PreToolUse hook agy-no-custom-agents.sh (registered in machine-local ~/.gemini/config/hooks.json) plus agy-tools.md rule guidance.
+
+## 2026-12-16
+* 21:21 **Fix**: Also prune ccp hub symlinks pointing to a superseded source in dot-pre-apply.py so cross-source migrations (like okf from scaccogatto/okf-skills to samhvw8/okf) heal on dot:update.
+* 21:20 **Update**: Remove scaccogatto/okf-skills (backfill, visualize, validate) in favor of samhvw8/okf, and generalize dot-pre-apply.py to prune any stale ccp source symlink dropped from ccp.toml.
+* 21:00 **Fix**: Unlink stale ccp source directory symlinks in ~/.ccp/hub/ before mise dot apply in dot:update via mise/scripts/dot-pre-apply.py.
+* 20:50 **Fix**: Handle force-pushed origin/main cleanly in dot-pull.sh without replaying rewritten commits or dropping local commits.
+* 20:17 **Fix**: Clear folder-local git identity and GitHub credential overrides in dot:save, dot:pull, and dot:push via mise/scripts/dot-git.sh so dotfiles always uses the main account.
+* 19:47 **Update**: agent-teams-send-gate (growtrics profile): chat send and message send pass without a question when the text in the command starts with "Sam's Agent:" (Sam, 16 Dec 2026). A send without that prefix, or with text the command does not show, still asks, and so do edit, delete, reaction and upload. Quote detection now strips whole quoted strings, so the apostrophe in "Sam's" cannot hide a second send. rules/agent-teams.md and the agent-teams skill still ask for approval on every write; that edit waits for Sam. Runs: nothing new.
+
+## 2026-12-13
+* 21:10 **Update**: Addition: installed github:Derrors/iphone-control in mise/config.toml, linked skills/iphone-control from Derrors/iphone-control via ccp, and registered the iphone stdio MCP server in setup-claude-mcp.sh across Claude Code, omp, and agy. Runs: launchd daemon io.github.derrors.iphone-control and on-demand stdio MCP server iphone.
+* 15:40 **Update**: Added ccp codex sync and ccp pi sync to the ccp sync command in global CLAUDE.md and synced all five harnesses (omp, opencode, agy, codex, pi). Runs: nothing new.
+* 13:43 **Update**: Added browser-tool preference (prefer bsk over kagemusha; use kagemusha only for fresh-profile testing or when bsk is unavailable) to global CLAUDE.md and the verify-stop UI-check hint, synced via ccp. Runs: nothing new.
+* 12:44 **Update**: Replaced playwriter with kagemusha (alongside existing bsk) in the verify-stop hook UI-check detector and hint, with regression tests. Runs: nothing new.
+* 12:24 **Removal**: Removed the opencode playwriter skill from home/.config/opencode/skills/playwriter/ and its row from [opencode configuration](/tools/opencode.md); the playwriter binary was already removed from mise/config.toml. Runs: nothing new.
+
+## 2026-12-12
+* 15:50 **Update**: Migration: moved concept-atlas from local hub to samhvw8/thinking-skills and installed brick-cut from samhvw8/thinking-skills; linked both to default and growtrics profiles and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: ~0.4 KB brick-cut frontmatter per session.
+* 00:26 **Update**: Refinement: updated concept-atlas/references/atlas-views.md with box-width and edge-corridor geometry rules from visual E2E testing.
+
+## 2026-12-11
+* 23:14 **Update**: Addition: hub skill concept-atlas (with references/source-ladder.md and references/atlas-views.md) for cross-disciplinary concept learning, taxonomy/ontology mapping, Wikipedia-last verified source ladders, idea-forge/idea-mine handoff, and multi-level HTML+SVG/Canvas atlases; linked to default and growtrics and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: ~0.9 KB skill frontmatter per session.
+* 22:38 **Update**: Addition: installed cursor/plugins skill in-your-own-words, linked to default and growtrics profiles, and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: nothing new.
+* 22:36 **Update**: Replacement: removed custom hub skills enforce-in-code (with scripts/inventory.py) and ablation-eval (with scripts/ablate.py); installed cursor/plugins skills no-prose and principle-encode-lessons-in-structure, linked to default and growtrics profiles, and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: nothing new.
+* 15:11 **Update**: Extract dot:up into mise/scripts/dot-up.sh so a failed step reports an error at the end without skipping later independent steps.
+* 15:06 **Update**: Add postinstall hook on npm:impeccable (mise/scripts/impeccable-postinstall.sh) to run ccp source update pbakaus/impeccable automatically on CLI install/upgrade.
+* 09:13 **Update**: Switched the prismantis mod back to upstream (NahumLitvin/prismantis, plugin prismantis@prismantis, 0.54.0) across default, vlog, and growtrics profiles and accounts default, gt1, gt2, gt3 after all fork patches (#662, #676, #675, #661, #643, #590) merged into v0.54.0. Removed prismantis@samhvw8-prismantis and its marketplace; preserved options (codeStyle: plain, highlightOutput: true, proseStyle: shaped, replyStyle: auto, theme: dracula). Runs: nothing new.
+
+## 2026-12-10
+* 18:59 **Addition**: Added remote Streamable HTTP MCP server `voxtract` (`https://voxtract.app/api/mcp`) to `home/.gemini/config/mcp_config.json` and `mise/scripts/setup-claude-mcp.sh` (plus registered locally across Claude profiles/accounts and `~/.omp/agent/mcp.json`). Runs: nothing new.
+* 18:54 **Update**: Updated statechart skill wrapper and docs to delegate to eleganchart (supporting layout modes, edge styles, presets, and profiles) and refreshed eleganchart skill.
+* 16:18 **Update**: Restrict agent-teams rule and skill explicitly to Growtrics-related work only. Runs: nothing new.
+* 15:12 **Update**: Added global eleganchart hub skill and linked it into default profile.
+* 14:55 **Update**: Require unattended/delegated agents in growtrics to route agent-teams write approval drafts back to their reporter so the reporter asks the user. Runs: nothing new.
+* 14:31 **Update**: Add agent-teams skill, proactive-read/approval-gate rule, and PreToolUse send-gate hook to hub and link to growtrics profile only. Runs: PreToolUse hook on Bash calls in growtrics sessions.
+* 14:07 **Update**: Replace github:osodevops/ms-teams-cli with npm:agent-messenger (agent-teams) in mise/config.toml to avoid Entra third-party app admin consent. Runs: nothing new.
+* 12:37 **Update**: Install osodevops/ms-teams-cli (teams) and neoromantic/telegram-sync-cli (tg) globally in mise/config.toml. Runs: nothing new.
+
+## 2026-12-09
+* 21:38 **Update**: Upgraded statechart renderer with direct top/bottom 2-bend bus ports, zero pill-edge collision invariant, taller self-loops, terminal state markers, dashed back-edges, and interactive HTML toolbar
+* 20:22 **Update**: Iterated editorial-svg statechart renderer 3 passes across local-span bus routing, opposing-port alignment, parallel label spacing, inline rule badge chips/phase pills/baseline calibration, and CSS-variable light/dark theming
+* 17:56 **Update**: Upgrade statechart skill SVG layout (Sugiyama cycle-breaking, crossing minimization, concentric bus routing, collision-free pill labels), preserve phase palettes and full legend, emit standalone .svg outputs for TLA+ and Lean 4, and add geometric/property tests
+* 15:36 **Update**: cua-driver is now the brew-cask:cuadriver package; dot:up runs mise/scripts/cua-driver.sh, which upgrades the cask and replaces the ccp hub skill with the skill pack of the installed version (0.30.4 -> 0.73.7 on first run). See tools/dot-tasks.md.
+* 09:57 **Update**: Upgrade statechart TLA+ and Lean 4 editorial HTML backends (compact LR, label placement, rule badges, proof/statement ledgers)
+* 07:35 **Update**: Add direct editorial HTML backend (editorial-svg.ts, backends/html.ts, lean/backends/html.ts) emitting offline diagram-design-styled chart.html, lemmas.html, and proof.html from TLA+ and Lean 4 IR
+* 07:09 **Update**: Integrate diagram-design (/import-mermaid) as the default visual renderer in statechart for <=24-node charts with formal-mark recovery and Pele fallback.
+
+## 2026-12-08
+* 23:13 **Update**: Install everystate globally via mise and switch statechart/formal-verification skills to use everystate by default instead of Java TLC.
+* 11:48 **Update**: Refined STE Shaped output style to keep strictly STE + CodeShape rules with adaptive layout mode: prompt-level clause indentation by default, switching to natural paragraphs when a CodeShape renderer session hint (such as prismantis) is active; synced across all 5 harnesses. Runs: nothing new.
+* 10:43 **Update**: Upgraded STE Shaped output style to domain-agnostic structured-scan rules (verdict first, left-edge keys, sparse key-idea marks, N>1 stable labels, zero filler), removed duplicate output-style.ts extensions in omp and pi (ccp APPEND_SYSTEM.md is sole carrier), updated stale STE Lite fallback in profiles/default/settings.json and OKF docs, and synced across all 5 harnesses. Runs: removes duplicate ~700-token style injection per omp/pi session; no new runtime process.
+
+## 2026-12-07
+* 23:16 **Update**: Addition: hub skills enforce-in-code (with scripts/inventory.py) and ablation-eval (with scripts/ablate.py); linked to default and growtrics profiles and synced across Claude Code, agy, omp, and pi. Runs: ~0.8 KB of skill frontmatter loaded per session.
+* 23:07 **Update**: Add STE Shaped output style and activate across profiles
+* 20:02 **Update**: Addition: hub skill shortform-vlog-edit and ccp profile vlog (short-form vertical Resolve/voiceover/CapCut workflow); linked to default and synced across agy, omp, and pi. Runs: nothing new.
+* 16:32 **Update**: reports-and-prs rule: report files now use any visual that demonstrates the result (graphs, charts, timelines, heatmaps, tables, diffs, terminal recordings), and numbers get before/after charts on the same axes.
+* 16:28 **Update**: reports-and-prs rule: added a Report files section. A report is a local self-contained HTML file in reports/YYMMDD-<topic>/ (not published), with before and after, a state chart when state changes, one more diagram, screenshots or GIFs for UI, and charts for numbers. Synced to omp, opencode, agy and pi; growtrics refreshed with ccp profile sync.
+
+## 2026-12-06
+* 10:33 **Update**: **Addition**: Add optional `~/.dotfiles-private` pull step to `dot:update` in `mise/conf.d/dotfiles.toml`, supporting the private `samhvw8/dotfiles-private` overlay via `~/.config/mise/conf.d/dotfiles-private.toml` (`mode = "copy"` for Herdr themes, `symlink-each` for Rex import files). [Dotfile tasks](/tools/dot-tasks.md) and [linking model](/architecture/linking-model.md) updated. Runs: nothing new.
+* 09:07 **Update**: **Addition**: Add `home/.config/mbx/config.toml` (`[gc] min_free_size = "10GiB"`), linked via the existing `~/.config` `symlink-each` entry, so `mbx 2.0.0` avoids constant background evictions on hosts with ~30 GiB free (such as `me.ubuntu.home`). Runs: nothing new.
+
+## 2026-12-05
+* 23:36 **Update**: Updated agent-ops skill and Herdr docs for mark/--mark and hc pane decoration -- see [herdr](tools/herdr.md).
+* 22:07 **Update**: Updated agent-ops skill and Herdr docs for hc herdr.tab placement -- see [herdr](tools/herdr.md).
+
 ## 2026-12-04
 * 07:57 **Update**: Merged upstream samhvw8/dotfiles main; kept local skills (sound-effects, blendfleet, doodle-explainer) and rules (browser-hygiene, harness-models) in the default profile; removed a duplicate samhvw8/okf entry from ccp.lock
+* 14:40 **Fix**: `dot:update` failed on a machine with an old `okf` (0.2.1 on the Ubuntu box): `okf` is pinned to `latest`, `mise install` keeps the installed binary, and 0.2.1 has no `install` subcommand. The okf step now runs `mise up github:samhvw8/okf` only when `okf install --help` fails; every other tool still only installs, never upgrades. [Dotfile tasks](/tools/dot-tasks.md) updated. Runs: one `okf install --help` call per `dot:update`.
+* 10:32 **Addition**: hub rule `reports-and-prs.md`, linked to `default` and `growtrics`: reports and PR descriptions give the why over the what, use a plain style without naming it, show before and after (screenshot, GIF or video for UI), make diagrams with `diagram-design`, and keep PR text under 100 words. Synced to omp (`RULES.md`) and agy; opencode mirrors no rules. Runs: about 1.3 KB more rule text in every session.
 
 ## 2026-12-03
 * 11:04 **Update**: okf cleanup: hub wrappers `okf-docs`, `okf-prompt` and `okf-stop` removed; `growtrics` now links `hooks/okf` like `default`; `stop-gate` runs `okf hook stop` directly (10 tests pass). The omp and opencode adapters left this repository: `okf install --harness opencode,omp,pi --yes --force` writes them, and `dot:update` and `dot:up` run it. Runs: one more step in those two tasks.
