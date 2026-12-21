@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-22
+* 05:20 **Update**: Merged force-pushed upstream samhvw8/dotfiles main (ccp to hordo migration) using the rewritten twin of the old upstream tip as the merge base; moved local skills (doodle-explainer), rules (browser-hygiene, harness-models), profile items and settings deltas to home/.hordo. Ran `hordo migrate` on this Mac (`~/.ccp` moved to `~/.hordo`, with a `~/.ccp -> .hordo` compatibility link for sessions started before the move; clone backup at `~/.ccp.bak-20261222`). dot:pull now stops instead of merging when upstream main was force-pushed. Runs: nothing new.
+
 ## 2026-12-19
 * 19:25 **Update**: Installed github:leostera/spock and brew:z3/apt:z3 in mise/config.toml, uninstalled orphaned http:tla2tools@1.7.4 (kept java temurin-21), added hub skill skills/spock, updated create-formal-verification-skill (TLA+ everystate + Spock + Lean 4) and statechart (removed routine Java TLC cross-check), linked to default and growtrics, and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: ~0.3 KB spock skill frontmatter per session.
 * 08:07 **Update**: Migration: removed static hub copy of agent-ops from dotfiles and installed skills/agent-ops from samhvw8/termctl via ccp; synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: nothing new.
