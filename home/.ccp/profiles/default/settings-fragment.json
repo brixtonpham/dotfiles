@@ -26,9 +26,7 @@
     "prompt-rail@oikon48": true,
     "rust-analyzer-lsp@claude-plugins-official": true
   },
-  "env": {
-    "MEDIASIFT_ON": "me.ubuntu.home"
-  },
+  "env": {},
   "extraKnownMarketplaces": {
     "claude-image-view": {
       "source": {

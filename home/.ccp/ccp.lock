@@ -23,7 +23,7 @@ commit = '456d9e0d3e2d84c748bb143c6ca3d90c45e16213'
 commit = '149378bddb71c16b45f60e556ab393205f773e0d'
 
 [sources.'pbakaus/impeccable']
-commit = 'c3f11b6c3eb7b1476aba3220d0cf45d2fa76aeb5'
+commit = 'fd00b34ef636a3b69b82e500b18370664dc9274e'
 
 [sources.'samhvw8/claude-code-profile']
 commit = '4caebb928f17f462a35c6f00564b9fb4c321ae96'
