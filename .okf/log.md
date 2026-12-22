@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-22
+* 07:18 **Update**: agy config now matches upstream with /Users/samhv replaced by /Users/namu10x (settings.json, mcp_config.json, 3 agy hooks linked via mise dot apply --force on those two entries only); installed pipx:notebooklm-mcp-cli via mise and pointed its MCP entry at the mise shim. Runs: nothing new.
 * 05:20 **Update**: Merged force-pushed upstream samhvw8/dotfiles main (ccp to hordo migration) using the rewritten twin of the old upstream tip as the merge base; moved local skills (doodle-explainer), rules (browser-hygiene, harness-models), profile items and settings deltas to home/.hordo. Ran `hordo migrate` on this Mac (`~/.ccp` moved to `~/.hordo`, with a `~/.ccp -> .hordo` compatibility link for sessions started before the move; clone backup at `~/.ccp.bak-20261222`). dot:pull now stops instead of merging when upstream main was force-pushed. Runs: nothing new.
 
 ## 2026-12-19
