@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-29
+* 21:50 **Update**: Merged upstream samhvw8/dotfiles main (d316d05..c938a4f): Panograph replacing codegraph across mise/hordo/MCP/adapters, artifact-design, interaction-craft, thinking-skills/termctl/okf skill updates, cua-driver 0.88.0 fix, and GH_CONFIG_DIR pin; preserved /Users/namu10x paths, notebooklm-mcp, blendfleet, and local skills/rules. Runs: panograph stdio MCP server (replaces codegraph) and panograph hooks.
 * 19:09 **Update**: Pin GH_CONFIG_DIR to global gh config in mise settings.github.credential_command (mise/config.toml), update home/.base.gitconfig credential comment, and update decisions/zsh-startup.md so work folders using an isolated GH_CONFIG_DIR keep mise on the personal GitHub account.
 * 18:58 **Fix**: Update cua-driver.sh to fetch Skills/cua-driver via shallow sparse checkout at tag cua-driver-rs-v<version> (upstream removed the -skills.tar.gz release asset and the skills/update subcommands in 0.88.0), guard hand-install adoption on update subcommand presence, and update tools/dot-tasks.md.
 
