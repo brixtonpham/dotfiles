@@ -8,43 +8,46 @@ version = 1
 commit = '300074b42ea2576152a3a514fa60dc4491dc4c61'
 
 [sources.'alchaincyf/huashu-design']
-commit = '43dc901889c24750a5661fd8defdd98695c57155'
+commit = '6ac2c1cd578d84efe7064cafaaf8b99e152785d8'
 
 [sources.'anthropics/skills']
-commit = 'c82f95bc9d46711013adb11f692bcd915f559ce0'
+commit = '719bc4d770751e89b8937629f83a2f87bcdef070'
+
+[sources.'brixtonpham/blendfleet']
+commit = '1b20697198d424e641da78131e3b8ae986abe706'
 
 [sources.'cathrynlavery/diagram-design']
-commit = '95425ddeaa260935288e498ac36f1a8a7cbd90e6'
+commit = 'aadb0331b392a43329d6bae45f5976e22a519a24'
 
 [sources.'cursor/plugins']
-commit = '6e5454d3122958dd6a90e7299668a37cf2440ec3'
+commit = 'd2859bfcc27bfc1c78e53ec5c59d8a6afea225ac'
 
 [sources.'elayadesign/ai-design-skills']
 commit = '456d9e0d3e2d84c748bb143c6ca3d90c45e16213'
 
 [sources.'morluto/rea']
-commit = '195c78736a99b0353d7d375eb1baadc27ea8dd55'
+commit = 'b606fb0916faf60e3489de9f9ba33d6ad3716a3b'
 
 [sources.'pbakaus/impeccable']
-commit = 'ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f'
+commit = 'e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7'
 
 [sources.'samhvw8/eleganchart']
 commit = '9d51b3edde84c4f5605547e1161974cdd06f66d6'
 
 [sources.'samhvw8/harness-ordo']
-commit = '4ba646bb39ab1d70c61f77ac2b42c43f166b0a99'
+commit = 'c6e461c45917d2831ad11c0a7911e5ddd4dc7fcd'
 
 [sources.'samhvw8/okf']
 commit = '0bb26d8e587a551e10c2b8de9ed06d3df4f34b1a'
 
 [sources.'samhvw8/skills-lab-public']
-commit = '2ec7a37193c247ff588647d0ce65023d2e092bda'
+commit = '9ad256e2c53c04d2be4f399c9013efb93bb6f3cc'
 
 [sources.'samhvw8/termctl']
-commit = '2dc2ede5d4fec0da3d537165519ccad66f5419f1'
+commit = '23883fc7eb40408470a0e1460116f7033a03981a'
 
 [sources.'samhvw8/thinking-skills']
-commit = 'a5eff227ec80b684ca4c84024157cf4e1987a33c'
+commit = 'db2d168d5d9dd946c760516812fa721cce41ecce'
 
 [sources.'typesafe-ai/skills']
 commit = '302eea662c54bca6730873fe245bec1d69ebc23d'
