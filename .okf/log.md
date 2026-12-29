@@ -1,9 +1,22 @@
 # Update Log
 
+## 2026-12-29
+* 19:09 **Update**: Pin GH_CONFIG_DIR to global gh config in mise settings.github.credential_command (mise/config.toml), update home/.base.gitconfig credential comment, and update decisions/zsh-startup.md so work folders using an isolated GH_CONFIG_DIR keep mise on the personal GitHub account.
+* 18:58 **Fix**: Update cua-driver.sh to fetch Skills/cua-driver via shallow sparse checkout at tag cua-driver-rs-v<version> (upstream removed the -skills.tar.gz release asset and the skills/update subcommands in 0.88.0), guard hand-install adoption on update subcommand presence, and update tools/dot-tasks.md.
+
+## 2026-12-28
+* 22:50 **Update**: Removed remaining legacy codegraph references from default settings, auto-mode-rules hook, skills, dge-guard, opencode agents, and OKF docs; broadened setup-claude-mcp.sh to sync all hordo profile mcp.json files.
+* 01:02 **Update**: Upgrade panograph to v0.2.0 (hordo.lock 3d71ada, SQLite v3 + CSR v2)
+
+## 2026-12-26
+* 18:00 **Update**: Cut over from codegraph to Panograph (github:samhvw8/panograph): mise tool, hordo skill/hooks, all-harness MCP, rules, and adapters
+
+## 2026-12-24
+* 19:29 **Update**: Added artifact-design hub skill and untrusted-repo audit safety rules across agy and all hordo harnesses
+
 ## 2026-12-22
 * 07:18 **Update**: agy config now matches upstream with /Users/samhv replaced by /Users/namu10x (settings.json, mcp_config.json, 3 agy hooks linked via mise dot apply --force on those two entries only); installed pipx:notebooklm-mcp-cli via mise and pointed its MCP entry at the mise shim. Runs: nothing new.
 * 05:20 **Update**: Merged force-pushed upstream samhvw8/dotfiles main (ccp to hordo migration) using the rewritten twin of the old upstream tip as the merge base; moved local skills (doodle-explainer), rules (browser-hygiene, harness-models), profile items and settings deltas to home/.hordo. Ran `hordo migrate` on this Mac (`~/.ccp` moved to `~/.hordo`, with a `~/.ccp -> .hordo` compatibility link for sessions started before the move; clone backup at `~/.ccp.bak-20261222`). dot:pull now stops instead of merging when upstream main was force-pushed. Runs: nothing new.
-
 ## 2026-12-19
 * 19:25 **Update**: Installed github:leostera/spock and brew:z3/apt:z3 in mise/config.toml, uninstalled orphaned http:tla2tools@1.7.4 (kept java temurin-21), added hub skill skills/spock, updated create-formal-verification-skill (TLA+ everystate + Spock + Lean 4) and statechart (removed routine Java TLC cross-check), linked to default and growtrics, and synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: ~0.3 KB spock skill frontmatter per session.
 * 08:07 **Update**: Migration: removed static hub copy of agent-ops from dotfiles and installed skills/agent-ops from samhvw8/termctl via ccp; synced across Claude Code, agy, omp, opencode, codex, and pi. Runs: nothing new.

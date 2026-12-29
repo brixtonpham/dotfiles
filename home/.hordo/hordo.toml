@@ -110,7 +110,15 @@ provider = 'git'
 url = 'https://github.com/samhvw8/okf.git'
 path = 'sources/samhvw8--okf'
 ref = 'main'
-installed = ['skills/okf', 'hooks/okf']
+installed = ['skills/okf', 'hooks/okf', 'skills/wikiskill']
+
+[sources.'samhvw8/panograph']
+registry = 'github'
+provider = 'git'
+url = 'https://github.com/samhvw8/panograph.git'
+path = 'sources/samhvw8--panograph'
+ref = 'main'
+installed = ['skills/panograph', 'hooks/panograph']
 
 [sources.'samhvw8/skills-lab-public']
 registry = 'github'
@@ -118,7 +126,7 @@ provider = 'git'
 url = 'https://github.com/samhvw8/skills-lab-public.git'
 path = 'sources/samhvw8--skills-lab-public'
 ref = 'main'
-installed = ['skills/be-delusional', 'skills/reframe-as']
+installed = ['skills/be-delusional', 'skills/reframe-as', 'skills/attention-architecture', 'skills/interaction-craft']
 
 [sources.'samhvw8/termctl']
 registry = 'github'
@@ -126,7 +134,7 @@ provider = 'git'
 url = 'https://github.com/samhvw8/termctl.git'
 path = 'sources/samhvw8--termctl'
 ref = 'main'
-installed = ['skills/agent-ops']
+installed = ['skills/agent-ops', 'skills/meta-coordinator', 'skills/software-factory']
 
 [sources.'samhvw8/thinking-skills']
 registry = 'github'

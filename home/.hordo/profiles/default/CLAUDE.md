@@ -99,6 +99,17 @@ even when it works.
   it breaks silently when the other program changes.
 - A plan that adds anything ends with **Runs:** what it adds, or "nothing new". If
   my request adds it, say so once, then do what I decide.
+- **Single source of truth.** Reuse an existing server field, SQL expression, or
+  shared helper across every affected call site instead of duplicating a rule or
+  adding a client-side filter.
+- **Zero speculative or unread surface.** Check live schemas, migrations, and
+  callers first; never invent HTTP headers, config knobs, or broader security
+  relaxations without a real consumer.
+- **Honest user copy.** State only what the code actually observed (never claim
+  a connection or feature "still works" unless probed).
+- **Tight, high-signal tests.** Prove the bug fails on `main` and passes on the
+  branch; cover real concurrency, symlink/`$HOME`, clock-skew, and narrow
+  exception boundaries without repetitive test boilerplate.
 
 ## When corrected
 
@@ -119,7 +130,7 @@ Routing detail is in `rules/eval-and-tools.md` and `rules/codegraph.md`.
 |------|-----|
 | `eval` (`omp`) | Default for 2+ chained tool or MCP calls |
 | Parallax | Default for anything on the web. In Claude Code, prefer the Parallax MCP over `WebSearch`/`WebFetch` |
-| codegraph | Default for any question about code |
+| Panograph (`pano`) | Default for any question about code (`pano_query`, `pano_impact`, `pano_audit`, or `pano find`/`blast`/`simulate`) |
 | `bsk`, `kagemusha`, `browser` (`omp`), `cua` | Prefer `bsk` (logged-in Chrome; load `browser-skill`) over `kagemusha`; use `kagemusha` only for fresh-profile testing or when `bsk` is unavailable. Native macOS GUI: `cua` (load `cua-driver`). Do web-console steps (dashboards, settings, sign-ups) yourself; don't hand me steps you can do. Update `bsk`: `mise up github:Tencent/BrowserSkill && bsk daemon restart`, never `bsk update` |
 | `gh` CLI | GitHub, incl. `gh search issues/prs` for breakage and workarounds |
 
